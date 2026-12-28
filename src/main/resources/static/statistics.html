@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据统计 - 喵星研究所</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- 第三方库 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- 项目样式 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/statistics.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <!-- 顶部导航 -->
+    <header class="main-header">
+        <div class="container-fluid px-5">
+            <div class="header-inner">
+                <div class="logo-box">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-cat"></i>
+                    </div>
+                    <div>
+                        <h2>喵星研究所</h2>
+                        <p>猫咪百科与文化分享平台</p>
+                    </div>
+                </div>
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html"><i class="fa-solid fa-house"></i> 首页</a></li>
+                        <li><a href="breeds.html"><i class="fa-solid fa-paw"></i> 品种百科</a></li>
+                        <li><a href="knowledge.html"><i class="fa-solid fa-graduation-cap"></i> 知识科普</a></li>
+                        <li class="active"><a href="statistics.html"><i class="fa-solid fa-chart-line"></i> 数据统计</a></li>
+                        <li><a href="community.html"><i class="fa-solid fa-users"></i> 社区互动</a></li>
+                        <li><a href="feedback.html"><i class="fa-solid fa-comment-dots"></i> 留言反馈</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right" id="headerRight">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索猫咪相关内容">
+                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <a href="login.html" class="login-btn">登录 / 注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="stats-banner">
+        <div class="container">
+            <div class="banner-box">
+                <div class="banner-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <h1>喵星数据</h1>
+                <p>洞察社区动态，数据驱动成长</p>
+                <div class="banner-update">
+                    <span class="update-dot"></span>
+                    <span id="updateTime">数据加载中...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 统计概览卡片 -->
+    <section class="stats-overview">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fa-solid fa-gauge-high"></i> 数据概览</h2>
+                <span class="section-sub">实时统计 · 全站数据</span>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="stat-card" data-target="totalUsers">
+                        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <div class="stat-label">注册用户</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="stat-card" data-target="totalPosts">
+                        <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="stat-number" id="totalPosts">0</div>
+                        <div class="stat-label">社区帖子</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="stat-card" data-target="totalComments">
+                        <div class="stat-icon"><i class="fa-solid fa-comments"></i></div>
+                        <div class="stat-number" id="totalComments">0</div>
+                        <div class="stat-label">评论总数</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="stat-card" data-target="totalLikes">
+                        <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+                        <div class="stat-number" id="totalLikes">0</div>
+                        <div class="stat-label">总点赞数</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="stat-card" data-target="totalViews">
+                        <div class="stat-icon"><i class="fa-solid fa-eye"></i></div>
+                        <div class="stat-number" id="totalViews">0</div>
+                        <div class="stat-label">总浏览量</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="stat-card" data-target="onlineUsers">
+                        <div class="stat-icon"><i class="fa-solid fa-signal"></i></div>
+                        <div class="stat-number" id="onlineUsers">0</div>
+                        <div class="stat-label">在线用户</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图表区域 第一行 -->
+    <section class="charts-section">
+        <div class="container">
+            <div class="row g-4">
+                <!-- 帖子分类分布 柱状图 -->
+                <div class="col-lg-6">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-chart-column"></i> 帖子分类分布</h3>
+                            <span class="chart-badge">BAR</span>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <!-- 社区概览 环形图 -->
+                <div class="col-lg-6">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-chart-pie"></i> 社区概览</h3>
+                            <span class="chart-badge">DOUGHNUT</span>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="overviewChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图表区域 第二行 -->
+    <section class="charts-section chart-section-second">
+        <div class="container">
+            <div class="row g-4">
+                <!-- 发帖趋势 折线图 -->
+                <div class="col-lg-6">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-chart-line"></i> 发帖趋势</h3>
+                            <span class="chart-badge">LINE</span>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <!-- 热门帖子排行 横向条形图 -->
+                <div class="col-lg-6">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-fire"></i> 热门帖子排行</h3>
+                            <span class="chart-badge">H-BAR</span>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="hotPostsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 活跃用户排行榜 -->
+    <section class="ranking-section">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fa-solid fa-trophy"></i> 活跃用户排行榜</h2>
+                <span class="section-sub">发帖贡献榜 · TOP 10</span>
+            </div>
+
+            <div class="ranking-card">
+                <div class="ranking-table-wrap">
+                    <table class="ranking-table">
+                        <thead>
+                            <tr>
+                                <th class="col-rank">排名</th>
+                                <th class="col-user">用户</th>
+                                <th class="col-count">发帖数</th>
+                                <th class="col-bar">贡献度</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingBody">
+                            <tr class="ranking-loading">
+                                <td colspan="4">
+                                    <i class="fa-solid fa-spinner fa-spin"></i> 数据加载中...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+<footer>
+<div class="container">
+
+<div class="footer-main">
+<div class="footer-left">
+<div class="footer-logo">
+<div class="footer-logo-icon"><i class="fa-solid fa-cat"></i></div>
+<div>
+<h3>喵星研究所</h3>
+<small>Cat Research Institute</small>
+</div>
+</div>
+<p>专业、有趣、有温度的猫咪知识平台，让每一只猫咪都能幸福生活。</p>
+<div class="footer-social">
+<a href="javascript:void(0)" onclick="showFooterToast('微信')"><i class="fa-brands fa-weixin"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('微博')"><i class="fa-brands fa-weibo"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('小红书')"><i class="fa-solid fa-book"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('GitHub')"><i class="fa-brands fa-github"></i></a>
+</div>
+</div>
+
+<div class="footer-right">
+<div class="footer-col">
+<h4>品种百科</h4>
+<a href="breeds.html">品种大全</a>
+<a href="breeds.html?filter=热门">热门排行</a>
+<a href="breeds.html?filter=推荐">品种故事</a>
+</div>
+<div class="footer-col">
+<h4>知识科普</h4>
+<a href="knowledge.html">行为解读</a>
+<a href="knowledge.html?cat=健康知识">健康知识</a>
+<a href="knowledge.html?cat=养护指南">养护指南</a>
+</div>
+<div class="footer-col">
+<h4>关于我们</h4>
+<a href="javascript:void(0)" onclick="showFooterToast('平台介绍')">平台介绍</a>
+<a href="feedback.html">联系我们</a>
+<a href="javascript:void(0)" onclick="showFooterToast('加入团队')">加入团队</a>
+</div>
+<div class="footer-col">
+<h4>快速入口</h4>
+<a href="index.html">首页</a>
+<a href="community.html">社区互动</a>
+<a href="statistics.html">数据统计</a>
+<a href="feedback.html">留言反馈</a>
+</div>
+</div>
+</div>
+
+<div class="footer-copyright">
+<span><i class="fa-solid fa-cat"></i> 喵星研究所</span>
+<span class="dot">·</span>
+<span>© 2024 仅供学习交流使用</span>
+</div>
+
+</div>
+</footer>
+
+<div class="footer-toast" id="footerToast"></div>
+
+    <!-- 脚本文件 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/auth-state.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+
+    <!-- 统计页面逻辑 -->
+    <script>
+    (function () {
+        "use strict";
+
+        // 图表颜色方案
+        const CHART_COLORS = ['#ffd57a', '#d7a34f', '#f5cf79', '#e8c57d', '#d4a968', '#c99a52'];
+        const GRID_COLOR = 'rgba(255,212,120,.1)';
+        const TEXT_COLOR = '#e9d7b1';
+        const ANIM_DURATION = 1500;
+
+        // 图表实例
+        let categoryChart, overviewChart, trendChart, hotPostsChart;
+
+        /* ==========================
+           Chart.js 全局深色主题
+        ========================== */
+        function applyChartDefaults() {
+            Chart.defaults.color = TEXT_COLOR;
+            Chart.defaults.font.family = '"Microsoft YaHei", sans-serif';
+            Chart.defaults.font.size = 12;
+            Chart.defaults.plugins.legend.labels.color = TEXT_COLOR;
+            Chart.defaults.plugins.legend.labels.padding = 16;
+            Chart.defaults.plugins.legend.labels.usePointStyle = true;
+        }
+
+        /* ==========================
+           数字动画计数
+        ========================== */
+        function animateNumber(el, target, duration) {
+            const start = 0;
+            const startTime = performance.now();
+
+            function tick(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // easeOutCubic 缓动
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const value = Math.floor(start + (target - start) * eased);
+                el.textContent = value.toLocaleString();
+                if (progress < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    el.textContent = target.toLocaleString();
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        /* ==========================
+           渲染概览卡片
+        ========================== */
+        function renderOverview(overview) {
+            const keys = ['totalUsers', 'totalPosts', 'totalComments', 'totalLikes', 'totalViews', 'onlineUsers'];
+            keys.forEach((key, idx) => {
+                const el = document.getElementById(key);
+                if (el) {
+                    const target = Number(overview[key] || 0);
+                    // 错开动画起始时间，营造依次入场效果
+                    setTimeout(() => animateNumber(el, target, 2000), idx * 120);
+                }
+            });
+        }
+
+        /* ==========================
+           帖子分类分布 柱状图
+        ========================== */
+        function renderCategoryChart(categories) {
+            const ctx = document.getElementById('categoryChart');
+            if (!ctx) return;
+
+            const labels = categories.map(c => c.category);
+            const data = categories.map(c => c.count);
+
+            const gradient = ctx.getContext('2d').createLinearGradient(0, 0, 0, 320);
+            gradient.addColorStop(0, '#ffd57a');
+            gradient.addColorStop(1, 'rgba(215,163,79,0.35)');
+
+            if (categoryChart) categoryChart.destroy();
+            categoryChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '帖子数量',
+                        data: data,
+                        backgroundColor: gradient,
+                        borderColor: '#ffd57a',
+                        borderWidth: 1,
+                        borderRadius: 8,
+                        barThickness: 'flex',
+                        maxBarThickness: 46
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: ANIM_DURATION },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(5,11,24,0.95)',
+                            borderColor: 'rgba(255,212,120,0.4)',
+                            borderWidth: 1,
+                            titleColor: '#ffd57a',
+                            bodyColor: '#f7ead0',
+                            padding: 12,
+                            cornerRadius: 10,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: GRID_COLOR, drawBorder: false },
+                            ticks: { color: TEXT_COLOR, maxRotation: 30, minRotation: 0 }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: GRID_COLOR, drawBorder: false },
+                            ticks: { color: TEXT_COLOR, precision: 0 }
+                        }
+                    }
+                }
+            });
+        }
+
+        /* ==========================
+           社区概览 环形图
+        ========================== */
+        function renderOverviewChart(overview) {
+            const ctx = document.getElementById('overviewChart');
+            if (!ctx) return;
+
+            const labels = ['帖子', '评论', '点赞', '浏览'];
+            const data = [
+                overview.totalPosts || 0,
+                overview.totalComments || 0,
+                overview.totalLikes || 0,
+                overview.totalViews || 0
+            ];
+
+            if (overviewChart) overviewChart.destroy();
+            overviewChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: CHART_COLORS.slice(0, 4),
+                        borderColor: '#09101d',
+                        borderWidth: 3,
+                        hoverOffset: 12
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    animation: { duration: ANIM_DURATION, animateRotate: true },
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: { color: TEXT_COLOR, padding: 18, usePointStyle: true, pointStyle: 'circle' }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(5,11,24,0.95)',
+                            borderColor: 'rgba(255,212,120,0.4)',
+                            borderWidth: 1,
+                            titleColor: '#ffd57a',
+                            bodyColor: '#f7ead0',
+                            padding: 12,
+                            cornerRadius: 10
+                        }
+                    }
+                }
+            });
+        }
+
+        /* ==========================
+           发帖趋势 折线图
+        ========================== */
+        function renderTrendChart(trend) {
+            const ctx = document.getElementById('trendChart');
+            if (!ctx) return;
+
+            const labels = trend.map(t => t.date ? t.date.substring(5) : '');
+            const data = trend.map(t => t.count);
+
+            const c = ctx.getContext('2d');
+            const lineGradient = c.createLinearGradient(0, 0, 0, 320);
+            lineGradient.addColorStop(0, 'rgba(255,213,122,0.45)');
+            lineGradient.addColorStop(1, 'rgba(255,213,122,0.02)');
+
+            if (trendChart) trendChart.destroy();
+            trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '发帖数',
+                        data: data,
+                        borderColor: '#ffd57a',
+                        borderWidth: 2.5,
+                        backgroundColor: lineGradient,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#ffd57a',
+                        pointBorderColor: '#050b18',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: ANIM_DURATION },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(5,11,24,0.95)',
+                            borderColor: 'rgba(255,212,120,0.4)',
+                            borderWidth: 1,
+                            titleColor: '#ffd57a',
+                            bodyColor: '#f7ead0',
+                            padding: 12,
+                            cornerRadius: 10,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: GRID_COLOR, drawBorder: false },
+                            ticks: { color: TEXT_COLOR }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: GRID_COLOR, drawBorder: false },
+                            ticks: { color: TEXT_COLOR, precision: 0 }
+                        }
+                    }
+                }
+            });
+        }
+
+        /* ==========================
+           热门帖子排行 横向条形图
+        ========================== */
+        function renderHotPostsChart(hotPosts) {
+            const ctx = document.getElementById('hotPostsChart');
+            if (!ctx) return;
+
+            const top = hotPosts.slice(0, 6);
+            const labels = top.map(p => {
+                const t = p.title || '';
+                return t.length > 12 ? t.substring(0, 12) + '…' : t;
+            });
+            const data = top.map(p => p.viewCount || 0);
+
+            const c = ctx.getContext('2d');
+            const gradient = c.createLinearGradient(0, 0, 480, 0);
+            gradient.addColorStop(0, 'rgba(215,163,79,0.35)');
+            gradient.addColorStop(1, '#ffd57a');
+
+            if (hotPostsChart) hotPostsChart.destroy();
+            hotPostsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '浏览量',
+                        data: data,
+                        backgroundColor: gradient,
+                        borderColor: '#ffd57a',
+                        borderWidth: 1,
+                        borderRadius: 8,
+                        barThickness: 'flex',
+                        maxBarThickness: 26
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: ANIM_DURATION },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(5,11,24,0.95)',
+                            borderColor: 'rgba(255,212,120,0.4)',
+                            borderWidth: 1,
+                            titleColor: '#ffd57a',
+                            bodyColor: '#f7ead0',
+                            padding: 12,
+                            cornerRadius: 10,
+                            displayColors: false,
+                            callbacks: {
+                                afterLabel: function (item) {
+                                    const p = top[item.dataIndex];
+                                    return '点赞: ' + (p.likeCount || 0) + '  评论: ' + (p.commentCount || 0);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: GRID_COLOR, drawBorder: false },
+                            ticks: { color: TEXT_COLOR, precision: 0 }
+                        },
+                        y: {
+                            grid: { display: false, drawBorder: false },
+                            ticks: { color: TEXT_COLOR }
+                        }
+                    }
+                }
+            });
+        }
+
+        /* ==========================
+           活跃用户排行榜
+        ========================== */
+        function renderRanking(activeUsers) {
+            const tbody = document.getElementById('rankingBody');
+            if (!tbody) return;
+
+            if (!activeUsers || activeUsers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="ranking-empty">暂无活跃用户数据</td></tr>';
+                return;
+            }
+
+            const maxCount = Math.max.apply(null, activeUsers.map(u => u.postCount || 0));
+            const rankColors = ['#ffd57a', '#e8c57d', '#d4a968'];
+
+            tbody.innerHTML = activeUsers.map((user, idx) => {
+                const count = user.postCount || 0;
+                const percent = maxCount > 0 ? Math.round((count / maxCount) * 100) : 0;
+                const rankClass = idx < 3 ? 'rank-top rank-' + (idx + 1) : '';
+                const rankBadge = idx < 3
+                    ? '<i class="fa-solid fa-crown"></i>'
+                    : (idx + 1);
+                const avatar = user.avatar
+                    ? '<img src="' + user.avatar + '" class="rank-avatar" alt="头像">'
+                    : '<div class="rank-avatar rank-avatar-default"><i class="fa-solid fa-user"></i></div>';
+
+                return '' +
+                    '<tr class="' + rankClass + '">' +
+                        '<td class="col-rank"><span class="rank-no">' + rankBadge + '</span></td>' +
+                        '<td class="col-user">' +
+                            '<div class="rank-user-info">' + avatar +
+                                '<span class="rank-username">' + (user.username || '匿名用户') + '</span>' +
+                            '</div>' +
+                        '</td>' +
+                        '<td class="col-count"><span class="rank-count-num">' + count + '</span></td>' +
+                        '<td class="col-bar">' +
+                            '<div class="rank-bar-wrap">' +
+                                '<div class="rank-bar" style="width:' + percent + '%;background:' + (rankColors[idx] || '#d7a34f') + ';"></div>' +
+                            '</div>' +
+                        '</td>' +
+                    '</tr>';
+            }).join('');
+        }
+
+        /* ==========================
+           更新时间显示
+        ========================== */
+        function updateRefreshTime() {
+            const el = document.getElementById('updateTime');
+            if (!el) return;
+            const now = new Date();
+            const pad = function (n) { return n < 10 ? '0' + n : n; };
+            el.textContent = '数据更新于 ' + now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+        }
+
+        /* ==========================
+           空数据占位
+        ========================== */
+        function renderEmptyCharts() {
+            renderCategoryChart([{ category: '暂无数据', count: 0 }]);
+            renderOverviewChart({ totalPosts: 1, totalComments: 0, totalLikes: 0, totalViews: 0 });
+            renderTrendChart([{ date: '2024-01-01', count: 0 }]);
+            renderHotPostsChart([{ title: '暂无数据', likeCount: 0, commentCount: 0, viewCount: 0 }]);
+        }
+
+        /* ==========================
+           加载统计数据
+        ========================== */
+        function loadStatistics() {
+            fetch('/api/statistics/all', { method: 'GET' })
+                .then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(function (data) {
+                    const overview = data.overview || {};
+                    const postCategories = data.postCategories || [];
+                    const hotPosts = data.hotPosts || [];
+                    const activeUsers = data.activeUsers || [];
+                    const postTrend = data.postTrend || [];
+
+                    renderOverview(overview);
+                    renderCategoryChart(postCategories);
+                    renderOverviewChart(overview);
+                    renderTrendChart(postTrend);
+                    renderHotPostsChart(hotPosts);
+                    renderRanking(activeUsers);
+                    updateRefreshTime();
+                })
+                .catch(function (err) {
+                    console.error('统计数据加载失败:', err);
+                    // 接口异常时展示空图表占位
+                    renderEmptyCharts();
+                    const tbody = document.getElementById('rankingBody');
+                    if (tbody) {
+                        tbody.innerHTML = '<tr><td colspan="4" class="ranking-empty"><i class="fa-solid fa-triangle-exclamation"></i> 数据加载失败，请稍后重试</td></tr>';
+                    }
+                    const el = document.getElementById('updateTime');
+                    if (el) el.textContent = '数据加载失败，请稍后刷新';
+                });
+        }
+
+        /* ==========================
+           入口
+        ========================== */
+        document.addEventListener('DOMContentLoaded', function () {
+            applyChartDefaults();
+            loadStatistics();
+        });
+    })();
+    </script>
+    <script src="js/footer.js"></script>
+</body>
+</html>

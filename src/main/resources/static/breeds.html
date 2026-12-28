@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品种百科 - 喵星研究所</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/breeds.css">
+</head>
+<body>
+<div class="stars"></div>
+
+<!-- Header -->
+<header class="main-header">
+<div class="container-fluid px-5">
+<div class="header-inner">
+<div class="logo-box">
+<div class="logo-icon"><i class="fa-solid fa-cat"></i></div>
+<div>
+<h2>喵星研究所</h2>
+<p>猫咪百科与文化分享平台</p>
+</div>
+</div>
+<nav class="main-nav">
+<ul>
+<li><a href="index.html"><i class="fa-solid fa-house"></i> 首页</a></li>
+<li class="active"><a href="breeds.html"><i class="fa-solid fa-paw"></i> 品种百科</a></li>
+<li><a href="knowledge.html"><i class="fa-solid fa-graduation-cap"></i> 知识科普</a></li>
+<li><a href="statistics.html"><i class="fa-solid fa-chart-line"></i> 数据统计</a></li>
+<li><a href="community.html"><i class="fa-solid fa-users"></i> 社区互动</a></li>
+<li><a href="feedback.html"><i class="fa-solid fa-comment-dots"></i> 留言反馈</a></li>
+</ul>
+</nav>
+<div class="header-right" id="headerRight">
+<div class="search-box">
+<input type="text" placeholder="搜索猫咪相关内容">
+<button><i class="fa-solid fa-magnifying-glass"></i></button>
+</div>
+<a href="login.html" class="login-btn">登录 / 注册</a>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Banner -->
+<section class="breed-banner">
+<div class="container">
+<div class="banner-box">
+<div class="banner-content">
+<h1>猫咪品种百科</h1>
+<p>探索世界各地猫咪品种，了解它们的历史、性格与外貌特征。收录全球热门品种，为您提供专业的品种知识参考。</p>
+<div class="banner-stats" id="bannerStats">
+<div class="stat-item">
+<i class="fa-solid fa-paw"></i>
+<span id="breedCount">-</span>
+<small>收录品种</small>
+</div>
+<div class="stat-item">
+<i class="fa-solid fa-fire"></i>
+<span id="hotCount">-</span>
+<small>热门品种</small>
+</div>
+<div class="stat-item">
+<i class="fa-solid fa-thumbs-up"></i>
+<span id="recCount">-</span>
+<small>推荐品种</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 主体 -->
+<section class="breed-main">
+<div class="container">
+
+<!-- 筛选工具栏 -->
+<div class="breed-toolbar">
+<div class="toolbar-left">
+<div class="toolbar-group" id="filterGroup">
+<button class="active" data-filter="all"><i class="fa-solid fa-grip"></i> 全部</button>
+<button data-filter="长毛"><i class="fa-solid fa-wind"></i> 长毛</button>
+<button data-filter="短毛"><i class="fa-solid fa-feather"></i> 短毛</button>
+<button data-filter="大型"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> 大型</button>
+<button data-filter="中型"><i class="fa-solid fa-circle"></i> 中型</button>
+<button data-filter="热门"><i class="fa-solid fa-fire"></i> 热门</button>
+<button data-filter="推荐"><i class="fa-solid fa-star"></i> 推荐</button>
+</div>
+</div>
+<div class="toolbar-right">
+<div class="search-mini">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input type="text" id="breedSearch" placeholder="搜索品种名称...">
+</div>
+</div>
+</div>
+
+<!-- 品种网格 -->
+<div class="breed-grid" id="breedGrid">
+<!-- 加载骨架屏 -->
+<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+</div>
+
+<!-- 空状态 -->
+<div class="empty-state" id="emptyState" style="display:none;">
+<i class="fa-solid fa-cat"></i>
+<p>暂无符合条件的品种</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="container">
+
+<div class="footer-main">
+<div class="footer-left">
+<div class="footer-logo">
+<div class="footer-logo-icon"><i class="fa-solid fa-cat"></i></div>
+<div>
+<h3>喵星研究所</h3>
+<small>Cat Research Institute</small>
+</div>
+</div>
+<p>专业、有趣、有温度的猫咪知识平台，让每一只猫咪都能幸福生活。</p>
+<div class="footer-social">
+<a href="javascript:void(0)" onclick="showFooterToast('微信')"><i class="fa-brands fa-weixin"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('微博')"><i class="fa-brands fa-weibo"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('小红书')"><i class="fa-solid fa-book"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('GitHub')"><i class="fa-brands fa-github"></i></a>
+</div>
+</div>
+
+<div class="footer-right">
+<div class="footer-col">
+<h4>品种百科</h4>
+<a href="breeds.html">品种大全</a>
+<a href="breeds.html?filter=热门">热门排行</a>
+<a href="breeds.html?filter=推荐">品种故事</a>
+</div>
+<div class="footer-col">
+<h4>知识科普</h4>
+<a href="knowledge.html">行为解读</a>
+<a href="knowledge.html?cat=健康知识">健康知识</a>
+<a href="knowledge.html?cat=养护指南">养护指南</a>
+</div>
+<div class="footer-col">
+<h4>关于我们</h4>
+<a href="javascript:void(0)" onclick="showFooterToast('平台介绍')">平台介绍</a>
+<a href="feedback.html">联系我们</a>
+<a href="javascript:void(0)" onclick="showFooterToast('加入团队')">加入团队</a>
+</div>
+<div class="footer-col">
+<h4>快速入口</h4>
+<a href="index.html">首页</a>
+<a href="community.html">社区互动</a>
+<a href="statistics.html">数据统计</a>
+<a href="feedback.html">留言反馈</a>
+</div>
+</div>
+</div>
+
+<div class="footer-copyright">
+<span><i class="fa-solid fa-cat"></i> 喵星研究所</span>
+<span class="dot">·</span>
+<span>© 2024 仅供学习交流使用</span>
+</div>
+
+</div>
+</footer>
+
+<div class="footer-toast" id="footerToast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth-state.js"></script>
+<script src="js/main.js"></script>
+<script src="js/search.js"></script>
+<script src="js/favorites.js"></script>
+<script>
+(function() {
+    var allBreeds = [];
+    var currentFilter = 'all';
+    var searchTerm = '';
+
+    // 图片路径映射
+    var breedImages = {
+        '布偶猫': 'images/breed/ragdoll/ragdoll-01.png',
+        '英国短毛猫': 'images/breed/british-shorthair/british-shorthair-01.jpg',
+        '英短蓝猫': 'images/breed/british-shorthair/british-shorthair-01.jpg',
+        '缅因猫': 'images/breed/maine-coon/maine-coon-01.jpg',
+        '波斯猫': 'images/breed/persian/persian-01.jpg',
+        '暹罗猫': 'images/breed/siamese/siamese-01.jpg',
+        '斯芬克斯': 'images/breed/sphynx/sphynx-01.jpg',
+        '美国短毛猫': 'images/breed/american-shorthair/american-shorthair-01.jpg',
+        '孟加拉豹猫': 'images/breed/bengal/bengal-01.jpg',
+        '苏格兰折耳猫': 'images/breed/scottish-fold/scottish-fold-01.jpg',
+        '阿比西尼亚猫': 'images/breed/abyssinian/abyssinian-01.jpg',
+        '俄罗斯蓝猫': 'images/breed/russian-blue/russian-blue-01.jpg',
+        '挪威森林猫': 'images/breed/norwegian-forest/norwegian-forest-01.jpg'
+    };
+
+    function getBreedImage(breed) {
+        if (breed.imageUrl && breed.imageUrl.indexOf('http') === 0) return breed.imageUrl;
+        var name = breed.name;
+        if (breedImages[name]) return breedImages[name];
+        // 尝试根据品种名匹配
+        for (var key in breedImages) {
+            if (name.indexOf(key) >= 0 || key.indexOf(name) >= 0) return breedImages[key];
+        }
+        return 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/solid/cat.svg';
+    }
+
+    function getBadge(breed) {
+        if (breed.isHot) return '<span class="badge-hot">热门</span>';
+        if (breed.isRecommended) return '<span class="badge-rec">推荐</span>';
+        if (breed.hairType) return '<span class="badge-normal">' + breed.hairType + '</span>';
+        return '';
+    }
+
+    function getTags(breed) {
+        var tags = [];
+        if (breed.hairType) tags.push(breed.hairType);
+        if (breed.bodyType) tags.push(breed.bodyType);
+        if (breed.temperament) {
+            var parts = breed.temperament.split('、');
+            tags = tags.concat(parts.slice(0, 2));
+        }
+        if (tags.length === 0 && breed.tags) {
+            tags = breed.tags.split(',').slice(0, 3);
+        }
+        return tags.map(function(t) { return '<span>' + escapeHtml(t.trim()) + '</span>'; }).join('');
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>"']/g, function(c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function renderBreeds(breeds) {
+        var grid = document.getElementById('breedGrid');
+        var empty = document.getElementById('emptyState');
+
+        if (!breeds || breeds.length === 0) {
+            grid.innerHTML = '';
+            empty.style.display = 'flex';
+            return;
+        }
+
+        empty.style.display = 'none';
+        var html = '';
+        breeds.forEach(function(breed, i) {
+            var delay = (i % 9) * 80;
+            html += '<div class="breed-card-wrap" style="animation-delay:' + delay + 'ms;">';
+            html += '<a href="breed-detail.html?id=' + (breed.id || '') + '" class="breed-card">';
+            html += '<div class="breed-img">';
+            html += '<img src="' + getBreedImage(breed) + '" onerror="this.src=\'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/solid/cat.svg\'" alt="' + escapeHtml(breed.name) + '">';
+            html += getBadge(breed);
+            var isFav = window.Favorites && Favorites.isFavorite(breed.id);
+            html += '<button class="breed-fav-btn' + (isFav ? ' active' : '') + '" data-breed-id="' + (breed.id || '') + '" data-breed-name="' + escapeHtml(breed.name) + '" data-breed-img="' + getBreedImage(breed) + '" title="' + (isFav ? '取消收藏' : '收藏品种') + '"><i class="' + (isFav ? 'fa-solid' : 'fa-regular') + ' fa-heart"></i></button>';
+            html += '</div>';
+            html += '<div class="breed-info">';
+            html += '<div class="breed-name-row">';
+            html += '<h3>' + escapeHtml(breed.name) + '</h3>';
+            if (breed.lifespan) html += '<span class="lifespan"><i class="fa-solid fa-heart"></i> ' + escapeHtml(breed.lifespan) + '</span>';
+            html += '</div>';
+            if (breed.englishName) html += '<p class="en-name">' + escapeHtml(breed.englishName) + '</p>';
+            if (breed.origin) html += '<p class="origin"><i class="fa-solid fa-location-dot"></i> ' + escapeHtml(breed.origin) + '</p>';
+            html += '<div class="tags">' + getTags(breed) + '</div>';
+            if (breed.description) {
+                html += '<p class="desc">' + escapeHtml(breed.description.substring(0, 60)) + '...</p>';
+            }
+            html += '<span class="view-btn">查看详情 <i class="fa-solid fa-arrow-right"></i></span>';
+            html += '</div>';
+            html += '</a>';
+            html += '</div>';
+        });
+        grid.innerHTML = html;
+    }
+
+    function filterBreeds() {
+        var filtered = allBreeds.filter(function(breed) {
+            // 筛选条件
+            var matchFilter = true;
+            if (currentFilter !== 'all') {
+                var tags = (breed.tags || '') + (breed.hairType || '') + (breed.bodyType || '');
+                var isHot = breed.isHot === true;
+                var isRec = breed.isRecommended === true;
+                if (currentFilter === '热门') {
+                    matchFilter = isHot;
+                } else if (currentFilter === '推荐') {
+                    matchFilter = isRec;
+                } else {
+                    matchFilter = tags.indexOf(currentFilter) >= 0;
+                }
+            }
+            // 搜索条件
+            var matchSearch = true;
+            if (searchTerm) {
+                var searchText = (breed.name + (breed.englishName || '') + (breed.origin || '')).toLowerCase();
+                matchSearch = searchText.indexOf(searchTerm.toLowerCase()) >= 0;
+            }
+            return matchFilter && matchSearch;
+        });
+        renderBreeds(filtered);
+    }
+
+    // 加载品种数据
+    async function loadBreeds() {
+        try {
+            var resp = await fetch('/api/breeds');
+            if (resp.ok) {
+                var data = await resp.json();
+                // 确保 data 是数组
+                allBreeds = Array.isArray(data) ? data : (data.breeds || []);
+            } else {
+                throw new Error('API error');
+            }
+        } catch (e) {
+            // API 失败时使用静态数据
+            allBreeds = [
+                { id: 1, name: '布偶猫', englishName: 'Ragdoll', origin: '美国', hairType: '长毛', bodyType: '大型', temperament: '温顺、粘人、安静', lifespan: '12-17年', weight: '4.5-9kg', description: '布偶猫是现存体型最大、体重最重的家猫之一。它们性格极其温顺，被抱起时会全身放松如同布偶，因此得名。', isHot: true, isRecommended: true, tags: '长毛,大型,温顺' },
+                { id: 2, name: '英国短毛猫', englishName: 'British Shorthair', origin: '英国', hairType: '短毛', bodyType: '中型', temperament: '安静、温和、独立', lifespan: '12-20年', weight: '4-8kg', description: '英国短毛猫是最古老的猫品种之一，以其圆脸、圆眼和密集的短毛而闻名。', isHot: true, tags: '短毛,圆脸,安静' },
+                { id: 3, name: '缅因猫', englishName: 'Maine Coon', origin: '美国缅因州', hairType: '长毛', bodyType: '大型', temperament: '聪明、友善、活泼', lifespan: '10-15年', weight: '5-11kg', description: '缅因猫是北美最古老的自然品种之一，体型巨大，被誉为"温柔的巨人"。', isRecommended: true, tags: '长毛,大型,聪明' },
+                { id: 4, name: '暹罗猫', englishName: 'Siamese', origin: '泰国', hairType: '短毛', bodyType: '中型', temperament: '活泼、话多、忠诚', lifespan: '15-20年', weight: '3-5kg', description: '暹罗猫以其独特的重点色被毛和深蓝色杏仁眼而闻名，有"猫中之狗"的称号。', isHot: true, tags: '短毛,中型,活泼' },
+                { id: 5, name: '波斯猫', englishName: 'Persian', origin: '波斯（伊朗）', hairType: '长毛', bodyType: '中型', temperament: '安静、优雅、温和', lifespan: '12-17年', weight: '3-5.5kg', description: '波斯猫是最古老的猫品种之一，以其扁平的脸部、华丽的长毛和温文尔雅的性格而闻名。', isRecommended: true, tags: '长毛,中型,优雅' },
+                { id: 6, name: '美国短毛猫', englishName: 'American Shorthair', origin: '美国', hairType: '短毛', bodyType: '中型', temperament: '温和、独立、强壮', lifespan: '15-20年', weight: '4-7kg', description: '美国短毛猫是美国的本土品种，体格健壮，性格温和独立，容易照料。', isHot: true, tags: '短毛,中型,强壮' },
+                { id: 7, name: '孟加拉豹猫', englishName: 'Bengal', origin: '美国', hairType: '短毛', bodyType: '中型', temperament: '活泼、好动、聪明', lifespan: '12-16年', weight: '4-8kg', description: '孟加拉豹猫以其华丽的豹纹斑点被毛而闻名，性格活泼好动，喜欢玩水和攀爬。', isHot: true, isRecommended: true, tags: '短毛,中型,豹纹' },
+                { id: 8, name: '苏格兰折耳猫', englishName: 'Scottish Fold', origin: '苏格兰', hairType: '短毛', bodyType: '中型', temperament: '温顺、安静、粘人', lifespan: '12-15年', weight: '3-6kg', description: '苏格兰折耳猫以其独特的向前折叠的耳朵而闻名，性格温顺粘人。', isHot: true, tags: '短毛,中型,折耳' },
+                { id: 9, name: '阿比西尼亚猫', englishName: 'Abyssinian', origin: '埃塞俄比亚', hairType: '短毛', bodyType: '中型', temperament: '活泼、好奇、忠诚', lifespan: '12-15年', weight: '3-5kg', description: '阿比西尼亚猫是世界上最古老的猫品种之一，以其独特的刺鼠色被毛而闻名。', isRecommended: true, tags: '短毛,中型,活泼' },
+                { id: 10, name: '俄罗斯蓝猫', englishName: 'Russian Blue', origin: '俄罗斯', hairType: '短毛', bodyType: '中型', temperament: '安静、害羞、忠诚', lifespan: '15-20年', weight: '3-6kg', description: '俄罗斯蓝猫以其浓密的银蓝色短毛和鲜艳的翠绿色眼睛而闻名。', isRecommended: true, tags: '短毛,中型,蓝猫' },
+                { id: 11, name: '挪威森林猫', englishName: 'Norwegian Forest Cat', origin: '挪威', hairType: '长毛', bodyType: '大型', temperament: '温顺、独立、勇敢', lifespan: '14-16年', weight: '4-8kg', description: '挪威森林猫是北欧的自然品种，拥有厚实的双层防水被毛和强壮的体格。', isHot: true, tags: '长毛,大型,耐寒' }
+            ];
+        }
+
+        // 更新统计
+        document.getElementById('breedCount').textContent = allBreeds.length;
+        document.getElementById('hotCount').textContent = allBreeds.filter(function(b) { return b.isHot; }).length;
+        document.getElementById('recCount').textContent = allBreeds.filter(function(b) { return b.isRecommended; }).length;
+
+        renderBreeds(allBreeds);
+    }
+
+    // 筛选按钮事件
+    document.getElementById('filterGroup').addEventListener('click', function(e) {
+        if (e.target.tagName === 'BUTTON') {
+            document.querySelectorAll('#filterGroup button').forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            e.target.classList.add('active');
+            currentFilter = e.target.getAttribute('data-filter');
+            filterBreeds();
+        }
+    });
+
+    // 搜索事件
+    document.getElementById('breedSearch').addEventListener('input', function(e) {
+        searchTerm = e.target.value.trim();
+        filterBreeds();
+    });
+
+    // 读取 URL 参数预选筛选/搜索
+    function applyURLParams() {
+        var params = new URLSearchParams(window.location.search);
+        var filterParam = params.get('filter');
+        var searchParam = params.get('search');
+
+        if (filterParam) {
+            var btn = document.querySelector('#filterGroup button[data-filter="' + filterParam + '"]');
+            if (btn) {
+                document.querySelectorAll('#filterGroup button').forEach(function(b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                currentFilter = filterParam;
+            }
+        }
+        if (searchParam) {
+            var input = document.getElementById('breedSearch');
+            if (input) {
+                input.value = searchParam;
+                searchTerm = searchParam;
+            }
+        }
+        if (filterParam || searchParam) {
+            filterBreeds();
+        }
+    }
+
+    // 收藏心形按钮事件委托
+    document.getElementById('breedGrid').addEventListener('click', function(e) {
+        var favBtn = e.target.closest('.breed-fav-btn');
+        if (!favBtn) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        var breedId = favBtn.dataset.breedId;
+        var breedName = favBtn.dataset.breedName;
+        var breedImg = favBtn.dataset.breedImg;
+
+        var breed = { id: breedId, name: breedName, imageUrl: breedImg };
+        var isSaved = Favorites.toggle(breed);
+        var icon = favBtn.querySelector('i');
+
+        if (isSaved) {
+            favBtn.classList.add('active');
+            icon.className = 'fa-solid fa-heart';
+            favBtn.title = '取消收藏';
+        } else {
+            favBtn.classList.remove('active');
+            icon.className = 'fa-regular fa-heart';
+            favBtn.title = '收藏品种';
+        }
+    });
+
+    // 启动
+    loadBreeds().then(function() { applyURLParams(); }).catch(function() { applyURLParams(); });
+})();
+</script>
+<script src="js/footer.js"></script>
+</body>
+</html>

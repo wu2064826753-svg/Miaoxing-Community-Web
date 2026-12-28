@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言反馈 - 喵星研究所</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- 第三方库 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- 项目样式：style.css 为基础样式，feedback.css 为本页特有样式 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/feedback.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <!-- 顶部导航 -->
+    <header class="main-header">
+        <div class="container-fluid px-5">
+            <div class="header-inner">
+                <div class="logo-box">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-cat"></i>
+                    </div>
+                    <div>
+                        <h2>喵星研究所</h2>
+                        <p>猫咪百科与文化分享平台</p>
+                    </div>
+                </div>
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html"><i class="fa-solid fa-house"></i> 首页</a></li>
+                        <li><a href="breeds.html"><i class="fa-solid fa-paw"></i> 品种百科</a></li>
+                        <li><a href="knowledge.html"><i class="fa-solid fa-graduation-cap"></i> 知识科普</a></li>
+                        <li><a href="statistics.html"><i class="fa-solid fa-chart-line"></i> 数据统计</a></li>
+                        <li><a href="community.html"><i class="fa-solid fa-users"></i> 社区互动</a></li>
+                        <li class="active"><a href="feedback.html"><i class="fa-solid fa-comment-dots"></i> 留言反馈</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right" id="headerRight">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索猫咪相关内容">
+                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <a href="login.html" class="login-btn">登录 / 注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="feedback-banner">
+        <div class="container">
+            <div class="banner-box">
+                <div class="banner-icon"><i class="fa-solid fa-comment-dots"></i></div>
+                <h1>留言反馈</h1>
+                <p>您的每一条建议，都是我们前进的动力</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要内容 -->
+    <main class="feedback-main">
+        <div class="container">
+            <div class="row g-4">
+                <!-- 左侧：留言提交表单 -->
+                <div class="col-lg-5">
+                    <div class="feedback-form-card">
+                        <div class="card-title">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            提交留言
+                        </div>
+                        <p class="card-desc">填写下面的表单，留下您的建议或反馈</p>
+
+                        <!-- 登录提示（未登录时显示） -->
+                        <div class="login-tip" id="loginTip" style="display:none;">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>当前未登录，您仍可留言。<a href="login.html">点此登录</a> 可关联您的账号。</span>
+                        </div>
+
+                        <form id="feedbackForm" novalidate>
+                            <!-- 姓名 -->
+                            <div class="form-group" id="group-name">
+                                <label>姓名 <span class="req">*</span></label>
+                                <input type="text" id="fbName" class="feedback-input" placeholder="请输入您的姓名" autocomplete="name">
+                                <div class="field-error">请输入姓名</div>
+                            </div>
+
+                            <!-- 邮箱 -->
+                            <div class="form-group" id="group-email">
+                                <label>邮箱 <span class="req">*</span></label>
+                                <input type="email" id="fbEmail" class="feedback-input" placeholder="请输入您的邮箱" autocomplete="email">
+                                <div class="field-error" id="emailError">请输入有效的邮箱地址</div>
+                            </div>
+
+                            <!-- 留言内容 -->
+                            <div class="form-group" id="group-content">
+                                <label>留言内容 <span class="req">*</span></label>
+                                <textarea id="fbContent" class="feedback-textarea" rows="5" placeholder="请输入您的留言或建议（至少5个字）..."></textarea>
+                                <div class="field-error">请输入留言内容</div>
+                            </div>
+
+                            <!-- 提交按钮 -->
+                            <div class="feedback-submit">
+                                <button type="submit" class="gold-btn" id="submitBtn">
+                                    <i class="fa-solid fa-paper-plane"></i>&nbsp;&nbsp;提交留言
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 右侧：留言列表 -->
+                <div class="col-lg-7">
+                    <div class="feedback-list-wrap">
+                        <div class="section-title">
+                            <h2><i class="fa-solid fa-comments"></i> 留言列表</h2>
+                            <span class="count-tag" id="totalCount">共 0 条</span>
+                        </div>
+
+                        <!-- 留言列表容器 -->
+                        <div id="feedbackList"></div>
+
+                        <!-- 分页 -->
+                        <div class="feedback-pagination" id="pagination" style="display:none;">
+                            <button class="gold-btn" id="loadMoreBtn">
+                                <i class="fa-solid fa-angle-down"></i>&nbsp;&nbsp;加载更多
+                            </button>
+                            <div class="page-info" id="pageInfo"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+<footer>
+<div class="container">
+
+<div class="footer-main">
+<div class="footer-left">
+<div class="footer-logo">
+<div class="footer-logo-icon"><i class="fa-solid fa-cat"></i></div>
+<div>
+<h3>喵星研究所</h3>
+<small>Cat Research Institute</small>
+</div>
+</div>
+<p>专业、有趣、有温度的猫咪知识平台，让每一只猫咪都能幸福生活。</p>
+<div class="footer-social">
+<a href="javascript:void(0)" onclick="showFooterToast('微信')"><i class="fa-brands fa-weixin"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('微博')"><i class="fa-brands fa-weibo"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('小红书')"><i class="fa-solid fa-book"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('GitHub')"><i class="fa-brands fa-github"></i></a>
+</div>
+</div>
+
+<div class="footer-right">
+<div class="footer-col">
+<h4>品种百科</h4>
+<a href="breeds.html">品种大全</a>
+<a href="breeds.html?filter=热门">热门排行</a>
+<a href="breeds.html?filter=推荐">品种故事</a>
+</div>
+<div class="footer-col">
+<h4>知识科普</h4>
+<a href="knowledge.html">行为解读</a>
+<a href="knowledge.html?cat=健康知识">健康知识</a>
+<a href="knowledge.html?cat=养护指南">养护指南</a>
+</div>
+<div class="footer-col">
+<h4>关于我们</h4>
+<a href="javascript:void(0)" onclick="showFooterToast('平台介绍')">平台介绍</a>
+<a href="feedback.html">联系我们</a>
+<a href="javascript:void(0)" onclick="showFooterToast('加入团队')">加入团队</a>
+</div>
+<div class="footer-col">
+<h4>快速入口</h4>
+<a href="index.html">首页</a>
+<a href="community.html">社区互动</a>
+<a href="statistics.html">数据统计</a>
+<a href="feedback.html">留言反馈</a>
+</div>
+</div>
+</div>
+
+<div class="footer-copyright">
+<span><i class="fa-solid fa-cat"></i> 喵星研究所</span>
+<span class="dot">·</span>
+<span>© 2024 仅供学习交流使用</span>
+</div>
+
+</div>
+</footer>
+
+<div class="footer-toast" id="footerToast"></div>
+
+    <!-- 第三方脚本 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth-state.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+
+    <!-- 页面交互脚本 -->
+    <script>
+    /**
+     * 喵星研究所 - 留言反馈页面交互脚本
+     * 与后端 /api/feedback 接口对接
+     */
+    (function () {
+        'use strict';
+
+        // ====== 配置与全局状态 ======
+        const API_BASE_URL = '/api/feedback';
+        const PAGE_SIZE = 10;
+        let currentUser = null;
+        let currentPage = 0;
+        let totalPages = 0;
+
+        // ====== DOM 初始化 ======
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeUser();
+            loadFeedback(0);
+            bindEvents();
+        });
+
+        // ====== 用户初始化 ======
+        function initializeUser() {
+            const savedUser = localStorage.getItem('community_user');
+            if (savedUser) {
+                try {
+                    currentUser = JSON.parse(savedUser);
+                } catch (e) {
+                    currentUser = null;
+                }
+            }
+
+            const nameInput = document.getElementById('fbName');
+            const emailInput = document.getElementById('fbEmail');
+            const loginTip = document.getElementById('loginTip');
+
+            if (currentUser) {
+                // 已登录：自动填充用户名和邮箱
+                nameInput.value = currentUser.username || '';
+                emailInput.value = currentUser.email || '';
+                loginTip.style.display = 'none';
+            } else {
+                // 未登录：显示提示，允许匿名留言
+                loginTip.style.display = 'flex';
+            }
+        }
+
+        // ====== 事件绑定 ======
+        function bindEvents() {
+            const form = document.getElementById('feedbackForm');
+            form.addEventListener('submit', handleSubmit);
+
+            // 输入时清除错误状态
+            ['fbName', 'fbEmail', 'fbContent'].forEach(function (id) {
+                const el = document.getElementById(id);
+                el.addEventListener('input', function () {
+                    clearFieldError(el);
+                });
+            });
+
+            // 加载更多
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            loadMoreBtn.addEventListener('click', function () {
+                if (currentPage + 1 < totalPages) {
+                    loadFeedback(currentPage + 1);
+                }
+            });
+        }
+
+        // ====== 表单提交 ======
+        async function handleSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('fbName').value.trim();
+            const email = document.getElementById('fbEmail').value.trim();
+            const content = document.getElementById('fbContent').value.trim();
+
+            // 表单验证：所有字段不能为空
+            let valid = true;
+
+            if (!name) { showFieldError('group-name'); valid = false; }
+            if (!email || !isValidEmail(email)) {
+                showFieldError('group-email');
+                document.getElementById('emailError').textContent = !email ? '请输入邮箱' : '请输入有效的邮箱地址';
+                valid = false;
+            }
+            if (!content) { showFieldError('group-content'); valid = false; }
+
+            if (!valid) {
+                showToast('请完整填写所有必填项', 'warning');
+                return;
+            }
+
+            // 提交数据
+            const submitBtn = document.getElementById('submitBtn');
+            setBtnLoading(submitBtn, true);
+
+            const payload = { name: name, email: email, content: content };
+
+            // 如果已登录，附带 userId
+            let url = API_BASE_URL;
+            if (currentUser && currentUser.id) {
+                url += '?userId=' + encodeURIComponent(currentUser.id);
+            }
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json().catch(function () { return {}; });
+                    throw new Error(errData.message || '提交失败');
+                }
+
+                showToast('留言提交成功，感谢您的反馈！', 'success');
+
+                // 清空内容字段（保留已登录用户的姓名/邮箱）
+                document.getElementById('fbContent').value = '';
+
+                // 刷新留言列表（回到第一页，按时间倒序展示最新留言）
+                loadFeedback(0);
+            } catch (error) {
+                console.error('提交留言失败:', error);
+                showToast('提交失败：' + error.message, 'error');
+            } finally {
+                setBtnLoading(submitBtn, false);
+            }
+        }
+
+        // ====== 加载留言列表 ======
+        async function loadFeedback(page) {
+            const listEl = document.getElementById('feedbackList');
+            try {
+                if (page === 0) {
+                    listEl.innerHTML = renderLoading();
+                }
+
+                const url = API_BASE_URL + '?page=' + page + '&size=' + PAGE_SIZE;
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error('HTTP error! status: ' + response.status);
+                }
+
+                const data = await response.json();
+                const feedbacks = data.feedbacks || [];
+
+                currentPage = data.currentPage || 0;
+                totalPages = data.totalPages || 0;
+                const totalItems = data.totalItems || 0;
+
+                // 更新总数标签
+                document.getElementById('totalCount').textContent = '共 ' + totalItems + ' 条';
+
+                if (page === 0) {
+                    listEl.innerHTML = '';
+                }
+
+                if (feedbacks.length === 0 && page === 0) {
+                    listEl.innerHTML = renderEmpty();
+                } else {
+                    feedbacks.forEach(function (fb, idx) {
+                        listEl.appendChild(createFeedbackCard(fb, idx));
+                    });
+                }
+
+                // 更新分页
+                updatePagination();
+            } catch (error) {
+                console.error('加载留言列表失败:', error);
+                if (page === 0) {
+                    listEl.innerHTML = renderError();
+                }
+                showToast('加载留言列表失败，请检查后端服务是否运行', 'error');
+            }
+        }
+
+        // ====== 创建留言卡片元素 ======
+        function createFeedbackCard(fb, index) {
+            const card = document.createElement('article');
+            card.className = 'feedback-card';
+            card.style.setProperty('--delay', (index * 0.06) + 's');
+
+            const isViewed = (fb.status || 'PENDING').toUpperCase() === 'VIEWED';
+            const statusClass = isViewed ? 'status-viewed' : 'status-pending';
+            const statusText = isViewed ? '已查看' : '待处理';
+            const statusIcon = isViewed ? 'fa-circle-check' : 'fa-clock';
+
+            const avatarText = (fb.name || '匿').charAt(0).toUpperCase();
+            const formattedTime = formatTime(fb.createdAt);
+            const maskedEmail = maskEmail(fb.email || '');
+
+            let replyHtml = '';
+            if (fb.adminReply) {
+                replyHtml =
+                    '<div class="fb-reply">' +
+                        '<div class="reply-title"><i class="fa-solid fa-reply"></i> 管理员回复</div>' +
+                        '<p class="reply-text">' + escapeHtml(fb.adminReply) + '</p>' +
+                    '</div>';
+            }
+
+            card.innerHTML =
+                '<div class="fb-head">' +
+                    '<div class="fb-user">' +
+                        '<div class="fb-avatar">' + escapeHtml(avatarText) + '</div>' +
+                        '<div class="fb-meta">' +
+                            '<h5>' + escapeHtml(fb.name || '匿名用户') +
+                                '<span class="status-tag ' + statusClass + '"><i class="fa-solid ' + statusIcon + '"></i>' + statusText + '</span>' +
+                            '</h5>' +
+                            '<div class="fb-email"><i class="fa-regular fa-envelope"></i> ' + escapeHtml(maskedEmail) + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="fb-time"><i class="fa-regular fa-clock"></i> ' + escapeHtml(formattedTime) + '</div>' +
+                '</div>' +
+                '<p class="fb-content">' + escapeHtml(fb.content || '') + '</p>' +
+                replyHtml;
+
+            return card;
+        }
+
+        // ====== 更新分页控件 ======
+        function updatePagination() {
+            const pagination = document.getElementById('pagination');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const pageInfo = document.getElementById('pageInfo');
+
+            if (totalPages <= 1) {
+                pagination.style.display = 'none';
+                return;
+            }
+
+            pagination.style.display = 'block';
+
+            if (currentPage + 1 >= totalPages) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-flex';
+            }
+
+            pageInfo.textContent = '第 ' + (currentPage + 1) + ' / ' + totalPages + ' 页';
+        }
+
+        // ====== 渲染辅助：加载中 / 空状态 / 错误 ======
+        function renderLoading() {
+            return '<div class="feedback-empty">' +
+                '<i class="fa-solid fa-spinner fa-spin"></i>' +
+                '<h3>加载中...</h3>' +
+                '<p>正在获取留言列表</p>' +
+            '</div>';
+        }
+
+        function renderEmpty() {
+            return '<div class="feedback-empty">' +
+                '<i class="fa-solid fa-cat"></i>' +
+                '<h3>还没有留言</h3>' +
+                '<p>快来留下第一条反馈吧！</p>' +
+            '</div>';
+        }
+
+        function renderError() {
+            return '<div class="feedback-empty">' +
+                '<i class="fa-solid fa-triangle-exclamation"></i>' +
+                '<h3>加载失败</h3>' +
+                '<p>无法连接到服务器，请稍后重试</p>' +
+            '</div>';
+        }
+
+        // ====== 工具函数 ======
+
+        // 显示提示消息（参考 community.js 的 showToast 实现）
+        function showToast(message, type) {
+            type = type || 'info';
+            // 移除现有 toast
+            const existing = document.querySelectorAll('.feedback-toast');
+            existing.forEach(function (t) { t.remove(); });
+
+            const bgColor = {
+                'success': '#2ecc71',
+                'error': '#e74c3c',
+                'warning': '#f39c12',
+                'info': '#3498db'
+            }[type] || '#3498db';
+
+            const toast = document.createElement('div');
+            toast.className = 'feedback-toast';
+            toast.textContent = message;
+            toast.style.background = bgColor;
+            document.body.appendChild(toast);
+
+            // 显示
+            setTimeout(function () {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(0)';
+            }, 10);
+
+            // 3 秒后消失
+            setTimeout(function () {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100px)';
+                setTimeout(function () {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // 时间格式化（刚刚 / xx分钟前 / xx小时前 / xx天前）
+        function formatTime(dateTime) {
+            if (!dateTime) return '刚刚';
+            // 兼容 "yyyy-MM-dd HH:mm:ss" 格式，将空格替换为 T 以保证跨浏览器解析
+            const dateStr = String(dateTime).replace(' ', 'T');
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return dateTime;
+
+            const now = new Date();
+            const diff = Math.floor((now - date) / 1000); // 秒数差
+
+            if (diff < 60) return '刚刚';
+            if (diff < 3600) return Math.floor(diff / 60) + '分钟前';
+            if (diff < 86400) return Math.floor(diff / 3600) + '小时前';
+            if (diff < 2592000) return Math.floor(diff / 86400) + '天前';
+            return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        // 邮箱校验
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // 邮箱脱敏（隐藏中间部分，保护隐私）
+        function maskEmail(email) {
+            if (!email) return '';
+            const at = email.indexOf('@');
+            if (at <= 1) return email;
+            const name = email.substring(0, at);
+            const domain = email.substring(at);
+            const visible = name.substring(0, Math.min(2, name.length));
+            return visible + '***' + domain;
+        }
+
+        // HTML 转义，防止 XSS
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            const div = document.createElement('div');
+            div.textContent = String(text);
+            return div.innerHTML;
+        }
+
+        // 字段错误显示 / 清除
+        function showFieldError(groupId) {
+            const group = document.getElementById(groupId);
+            if (group) {
+                group.classList.add('has-error');
+                const err = group.querySelector('.field-error');
+                if (err) err.style.display = 'block';
+            }
+        }
+
+        function clearFieldError(input) {
+            const group = input.closest('.form-group');
+            if (group) {
+                group.classList.remove('has-error');
+                const err = group.querySelector('.field-error');
+                if (err) err.style.display = 'none';
+            }
+        }
+
+        // 按钮加载状态
+        function setBtnLoading(btn, loading) {
+            if (loading) {
+                btn.disabled = true;
+                btn.dataset.originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>&nbsp;&nbsp;提交中...';
+            } else {
+                btn.disabled = false;
+                if (btn.dataset.originalHtml) {
+                    btn.innerHTML = btn.dataset.originalHtml;
+                }
+            }
+        }
+    })();
+    </script>
+    <script src="js/footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Maven & Spring Boot
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Logs & Runtime Uploads
+/logs/
+/uploads/
+*.log
+*.gz
+
+# IDE
+/.idea/
+*.iml
+/.vscode/
+/.settings/
+.classpath
+.project
+
+# OS & Archives
+.DS_Store
+Thumbs.db
+*.rar
+*.zip
+*.msi
+*.mp4

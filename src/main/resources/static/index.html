@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>喵星研究所</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- 顶部导航 -->
+
+<header class="main-header">
+
+<div class="container-fluid px-5">
+
+<div class="header-inner">
+
+<div class="logo-box">
+
+<div class="logo-icon">
+<i class="fa-solid fa-cat"></i>
+</div>
+
+<div>
+<h2>喵星研究所</h2>
+<p>猫咪百科与文化分享平台</p>
+</div>
+
+</div>
+
+<nav class="main-nav">
+
+<ul>
+
+<li class="active">
+<a href="index.html"><i class="fa-solid fa-house"></i> 首页</a>
+</li>
+
+<li>
+<a href="breeds.html"><i class="fa-solid fa-paw"></i> 品种百科</a>
+</li>
+
+<li>
+<a href="knowledge.html"><i class="fa-solid fa-graduation-cap"></i> 知识科普</a>
+</li>
+
+<li>
+<a href="statistics.html"><i class="fa-solid fa-chart-line"></i> 数据统计</a>
+</li>
+
+<li>
+<a href="community.html"><i class="fa-solid fa-users"></i> 社区互动</a>
+</li>
+
+<li>
+<a href="feedback.html"><i class="fa-solid fa-comment-dots"></i> 留言反馈</a>
+</li>
+
+</ul>
+
+</nav>
+
+<div class="header-right" id="headerRight">
+
+<div class="search-box">
+
+<input type="text" placeholder="搜索猫咪相关内容">
+
+<button>
+<i class="fa-solid fa-magnifying-glass"></i>
+</button>
+
+</div>
+
+<a href="login.html" class="login-btn">
+登录 / 注册
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- Banner -->
+
+<section class="hero-section">
+
+<div class="container-fluid">
+
+<div class="hero-content">
+
+<div class="hero-text">
+
+<h1>探索猫咪的奥秘</h1>
+
+<h3>读懂猫咪 · 更爱猫咪</h3>
+
+<p>
+汇聚全球猫咪知识、品种百科、养护指南与文化故事，
+打造最全面的猫咪知识平台。
+</p>
+
+<a href="breeds.html" class="gold-btn">
+开始探索
+</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="images/banner-cat.png" alt="猫咪" style="height: 1008px;width: 750px;">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 快捷入口 -->
+
+<section class="quick-entry">
+
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<a href="breeds.html" style="text-decoration:none;">
+<div class="entry-card">
+
+<i class="fa-solid fa-cat"></i>
+
+<h4>品种大全</h4>
+
+<p>全球热门猫咪品种</p>
+
+</div>
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="knowledge.html" style="text-decoration:none;">
+<div class="entry-card">
+
+<i class="fa-solid fa-book-open"></i>
+
+<h4>知识科普</h4>
+
+<p>专业养猫知识</p>
+
+</div>
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="knowledge.html?cat=养护指南" style="text-decoration:none;">
+<div class="entry-card">
+
+<i class="fa-solid fa-shield-cat"></i>
+
+<h4>养护指南</h4>
+
+<p>科学健康养猫</p>
+
+</div>
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="community.html">
+<div class="entry-card">
+
+<i class="fa-solid fa-comments"></i>
+
+<h4>社区交流</h4>
+
+<p>分享养猫日常</p>
+
+</div>
+	</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 热门品种 -->
+
+<section class="hot-breeds">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+<i class="fa-solid fa-paw"></i>
+热门品种
+</h2>
+
+<a href="breeds.html">
+查看全部 <i class="fa-solid fa-arrow-right"></i>
+</a>
+
+</div>
+
+<div class="breed-list" id="hotBreedList">
+<!-- 由JS动态加载 -->
+</div>
+
+</div>
+
+</section>
+
+<!-- 精选推荐 -->
+
+<section class="featured-section">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-8">
+
+<div class="featured-carousel" id="featuredCarousel">
+<div class="carousel-track" id="carouselTrack">
+<!-- 由JS动态加载轮播项 -->
+</div>
+<button class="carousel-btn prev" id="carouselPrev"><i class="fa-solid fa-chevron-left"></i></button>
+<button class="carousel-btn next" id="carouselNext"><i class="fa-solid fa-chevron-right"></i></button>
+<div class="carousel-dots" id="carouselDots"></div>
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="daily-card">
+
+<div class="daily-header">
+<h3><i class="fa-solid fa-cat"></i> 每日一喵</h3>
+<span class="daily-date" id="dailyDate"></span>
+</div>
+
+<div class="daily-img-box" id="dailyImgBox">
+<img id="dailyCatImg" src="" alt="每日一喵" onerror="this.src='images/breed/ragdoll/ragdoll-01.png'">
+<div class="daily-loading" id="dailyLoading">
+<div class="loader-paw"><i class="fa-solid fa-paw"></i></div>
+<span>正在寻找猫咪...</span>
+</div>
+</div>
+
+<div class="daily-fact" id="dailyFact">
+<i class="fa-solid fa-lightbulb"></i>
+<span id="factText">加载中...</span>
+</div>
+
+<button id="refreshCatBtn">
+<i class="fa-solid fa-rotate"></i>
+换一只
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 知识科普 -->
+
+<section class="knowledge-section">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+<i class="fa-solid fa-graduation-cap"></i>
+知识科普
+</h2>
+
+<a href="knowledge.html" style="color:#d7a34f;text-decoration:none;font-size:14px;">
+查看全部
+</a>
+
+</div>
+
+<div class="row g-4 knowledge-cards">
+
+<div class="col-lg-3" style="animation-delay:0ms">
+
+<a href="knowledge-detail.html?id=sleep" class="article-link" style="text-decoration:none;">
+<div class="article-card">
+
+<img src="images/knowledge-section/knowledge-cat-sleep-secret.jpg">
+
+<h4>猫咪的睡眠秘密</h4>
+
+<p>为什么每天睡16小时以上？</p>
+
+</div>
+</a>
+
+</div>
+
+<div class="col-lg-3" style="animation-delay:120ms">
+
+<a href="knowledge-detail.html?id=newbie" class="article-link" style="text-decoration:none;">
+<div class="article-card">
+
+<img src="images/knowledge-section/knowledge-newbie-guide.jpg">
+
+<h4>新手养猫攻略</h4>
+
+<p>避免踩坑指南</p>
+
+</div>
+</a>
+
+</div>
+
+<div class="col-lg-3" style="animation-delay:240ms">
+
+<a href="knowledge-detail.html?id=neuter" class="article-link" style="text-decoration:none;">
+<div class="article-card">
+
+<img src="images/knowledge-section/knowledge-spay-neuter-guide.jpg">
+
+<h4>猫咪绝育指南</h4>
+
+<p>科学养护建议</p>
+
+</div>
+</a>
+
+</div>
+
+<div class="col-lg-3" style="animation-delay:360ms">
+
+<a href="knowledge-detail.html?id=health" class="article-link" style="text-decoration:none;">
+<div class="article-card">
+
+<img src="images/knowledge-section/knowledge-health-prevention.jpg">
+
+<h4>疾病预防</h4>
+
+<p>健康知识大全</p>
+
+</div>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 会员 -->
+
+<section class="member-section">
+
+<div class="container">
+
+<div class="member-box">
+
+<h2>加入喵星研究所会员</h2>
+
+<p>解锁更多专属内容与福利</p>
+
+<a href="register.html" class="gold-btn">
+立即加入
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 知识/养护弹窗 -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal-box" id="modalBox">
+    <div class="modal-header">
+        <div class="modal-header-left">
+            <button class="modal-back" id="modalBack" onclick="modalGoBack()" style="display:none;"><i class="fa-solid fa-arrow-left"></i></button>
+            <h3 id="modalTitle"></h3>
+        </div>
+        <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-breadcrumb" id="modalBreadcrumb" style="display:none;">
+        <span id="breadcrumbText"></span>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+</div>
+
+<!-- Footer -->
+<footer>
+<div class="container">
+
+<div class="footer-main">
+<div class="footer-left">
+<div class="footer-logo">
+<div class="footer-logo-icon"><i class="fa-solid fa-cat"></i></div>
+<div>
+<h3>喵星研究所</h3>
+<small>Cat Research Institute</small>
+</div>
+</div>
+<p>专业、有趣、有温度的猫咪知识平台，让每一只猫咪都能幸福生活。</p>
+<div class="footer-social">
+<a href="javascript:void(0)" onclick="showFooterToast('微信')"><i class="fa-brands fa-weixin"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('微博')"><i class="fa-brands fa-weibo"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('小红书')"><i class="fa-solid fa-book"></i></a>
+<a href="javascript:void(0)" onclick="showFooterToast('GitHub')"><i class="fa-brands fa-github"></i></a>
+</div>
+</div>
+
+<div class="footer-right">
+<div class="footer-col">
+<h4>品种百科</h4>
+<a href="breeds.html">品种大全</a>
+<a href="breeds.html?filter=热门">热门排行</a>
+<a href="breeds.html?filter=推荐">品种故事</a>
+</div>
+<div class="footer-col">
+<h4>知识科普</h4>
+<a href="knowledge.html">行为解读</a>
+<a href="knowledge.html?cat=健康知识">健康知识</a>
+<a href="knowledge.html?cat=养护指南">养护指南</a>
+</div>
+<div class="footer-col">
+<h4>关于我们</h4>
+<a href="javascript:void(0)" onclick="showFooterToast('平台介绍')">平台介绍</a>
+<a href="feedback.html">联系我们</a>
+<a href="javascript:void(0)" onclick="showFooterToast('加入团队')">加入团队</a>
+</div>
+<div class="footer-col">
+<h4>快速入口</h4>
+<a href="index.html">首页</a>
+<a href="community.html">社区互动</a>
+<a href="statistics.html">数据统计</a>
+<a href="feedback.html">留言反馈</a>
+</div>
+</div>
+</div>
+
+<div class="footer-copyright">
+<span><i class="fa-solid fa-cat"></i> 喵星研究所</span>
+<span class="dot">·</span>
+<span>© 2024 仅供学习交流使用</span>
+</div>
+
+</div>
+</footer>
+
+<div class="footer-toast" id="footerToast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth-state.js"></script>
+<script src="js/main.js"></script>
+<script src="js/search.js"></script>
+<script src="js/footer.js"></script>
+<script>
+(function() {
+    // ===== 每日一喵 =====
+    var img = document.getElementById('dailyCatImg');
+    var loading = document.getElementById('dailyLoading');
+    var factText = document.getElementById('factText');
+    var btn = document.getElementById('refreshCatBtn');
+    var dateEl = document.getElementById('dailyDate');
+
+    // 显示日期
+    var now = new Date();
+    var months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+    dateEl.textContent = now.getFullYear() + '年' + months[now.getMonth()] + now.getDate() + '日';
+
+    // 猫咪趣闻备用数据
+    var fallbackFacts = [
+        '猫咪每天有三分之二的时间在睡觉，一天可以睡 12-16 小时',
+        '猫咪的鼻纹和人类的指纹一样，每只都是独一无二的',
+        '猫咪有 32 块耳朵肌肉，可以旋转耳朵 180 度',
+        '猫咪的心跳速度是人类的近两倍，每分钟 110-140 次',
+        '猫咪可以发出超过 100 种不同的声音，而狗只能发出约 10 种',
+        '小猫在出生时是蓝色眼睛，几周后才会变成最终颜色',
+        '猫咪的胡须可以帮助它判断自己能否通过狭窄的通道',
+        '一只猫可以跳到自身身高 6 倍的高度',
+        '猫咪尝不出甜味，因为它们的味觉受体中缺少甜味感受器',
+        '猫咪的夜视能力是人类的 6 倍，在黑暗中看得很清楚',
+        '布偶猫被抱起时会全身放松，就像布偶一样，因此得名',
+        '缅因猫是体型最大的家猫品种，体重可达 11 公斤',
+        '暹罗猫性格外向爱叫，有"猫中之狗"的称号',
+        '猫咪用爪子揉捏是从小猫时期的吃奶动作延续而来的',
+        '猫咪的 purr（呼噜声）频率在 25-150Hz，有助于骨骼自我修复'
+    ];
+
+    function getRandomFact() {
+        return fallbackFacts[Math.floor(Math.random() * fallbackFacts.length)];
+    }
+
+    function loadDailyCat() {
+        loading.style.display = 'flex';
+        img.style.opacity = '0';
+
+        // 用 cataas.com 获取随机猫咪图片，加时间戳防缓存
+        var timestamp = Date.now();
+        var catUrl = 'https://cataas.com/cat?width=400&_t=' + timestamp;
+
+        var tempImg = new Image();
+        tempImg.onload = function() {
+            img.src = catUrl;
+            img.style.opacity = '1';
+            loading.style.display = 'none';
+        };
+        tempImg.onerror = function() {
+            // API 失败，使用本地图片
+            var localCats = [
+                'images/breed/ragdoll/ragdoll-01.png',
+                'images/breed/british-shorthair/british-shorthair-01.jpg',
+                'images/breed/maine-coon/maine-coon-01.jpg',
+                'images/breed/siamese/siamese-01.jpg',
+                'images/breed/persian/persian-01.jpg'
+            ];
+            img.src = localCats[Math.floor(Math.random() * localCats.length)];
+            img.style.opacity = '1';
+            loading.style.display = 'none';
+        };
+        tempImg.src = catUrl;
+
+        // 同时获取猫咪趣闻（尝试 API，失败用本地）
+        factText.textContent = getRandomFact();
+    }
+
+    // 换一只按钮
+    btn.addEventListener('click', function() {
+        btn.classList.add('spinning');
+        loadDailyCat();
+        setTimeout(function() { btn.classList.remove('spinning'); }, 600);
+    });
+
+    // 页面加载时获取第一只
+    loadDailyCat();
+
+    // ===== 热门品种动态加载 =====
+    var breedImageMap = {
+        '布偶猫': 'images/breed/ragdoll/ragdoll-02.jpg',
+        '英国短毛猫': 'images/breed/british-shorthair/british-shorthair-02.jpg',
+        '缅因猫': 'images/breed/maine-coon/maine-coon-02.jpg',
+        '暹罗猫': 'images/breed/siamese/siamese-02.jpg',
+        '波斯猫': 'images/breed/persian/persian-02.jpg',
+        '斯芬克斯猫': 'images/breed/sphynx/sphynx-02.jpg',
+        '美国短毛猫': 'images/breed/american-shorthair/american-shorthair-01.jpg',
+        '孟加拉豹猫': 'images/breed/bengal/bengal-01.jpg',
+        '苏格兰折耳猫': 'images/breed/scottish-fold/scottish-fold-01.jpg',
+        '阿比西尼亚猫': 'images/breed/abyssinian/abyssinian-01.jpg',
+        '俄罗斯蓝猫': 'images/breed/russian-blue/russian-blue-01.jpg',
+        '挪威森林猫': 'images/breed/norwegian-forest/norwegian-forest-01.jpg'
+    };
+
+    var breedCarouselImages = {
+        '布偶猫': { img: 'images/breed/ragdoll/ragdoll-03.jpg', title: '布偶猫：温柔的仙女猫咪', desc: '性格温顺、颜值超高，一篇了解布偶猫的全部。' },
+        '英国短毛猫': { img: 'images/breed/british-shorthair/british-shorthair-01.jpg', title: '英国短毛猫：圆脸小蓝胖子', desc: '安静温和、独立忠诚，最适合上班族的伴侣猫。' },
+        '缅因猫': { img: 'images/breed/maine-coon/maine-coon-01.jpg', title: '缅因猫：温柔的巨人', desc: '体型巨大却性格友善，聪明活泼还会散步。' },
+        '暹罗猫': { img: 'images/breed/siamese/siamese-01.jpg', title: '暹罗猫：猫中之狗', desc: '活泼话多、极度忠诚，重点色被毛配蓝眼。' },
+        '波斯猫': { img: 'images/breed/persian/persian-01.jpg', title: '波斯猫：贵族气质代表', desc: '华丽长毛、温文尔雅，最古老的猫品种之一。' },
+        '斯芬克斯猫': { img: 'images/breed/sphynx/sphynx-01.jpg', title: '斯芬克斯：无毛的精灵', desc: '活泼亲人、体温偏高，独特的无毛品种。' },
+        '美国短毛猫': { img: 'images/breed/american-shorthair/american-shorthair-01.jpg', title: '美国短毛猫：经典银虎斑', desc: '体格健壮、温和独立，适应力超强的家猫。' },
+        '孟加拉豹猫': { img: 'images/breed/bengal/bengal-01.jpg', title: '孟加拉豹猫：家中的小猎豹', desc: '华丽豹纹、精力充沛，喜欢玩水和攀爬。' },
+        '苏格兰折耳猫': { img: 'images/breed/scottish-fold/scottish-fold-01.jpg', title: '苏格兰折耳猫：折耳小精灵', desc: '独特折耳、温顺粘人，各种可爱坐姿。' },
+        '阿比西尼亚猫': { img: 'images/breed/abyssinian/abyssinian-01.jpg', title: '阿比西尼亚猫：猫中的边牧', desc: '刺鼠色被毛、优雅灵动，最古老的品种之一。' },
+        '俄罗斯蓝猫': { img: 'images/breed/russian-blue/russian-blue-01.jpg', title: '俄罗斯蓝猫：猫中贵族', desc: '银蓝短毛、翠绿眼睛，优雅而神秘。' },
+        '挪威森林猫': { img: 'images/breed/norwegian-forest/norwegian-forest-01.jpg', title: '挪威森林猫：维京的伴航猫', desc: '厚实双层被毛、强壮体格，能抵御严寒。' }
+    };
+
+    function getBreedImg(name, map) {
+        for (var key in map) {
+            if (name.indexOf(key) >= 0 || key.indexOf(name) >= 0) return map[key];
+        }
+        return 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/solid/cat.svg';
+    }
+
+    // 大图精选区的品种描述
+    var breedFeaturedDesc = {
+        '布偶猫': '性格极其温顺，被抱起时会全身放松如同布偶。蓝色眼睛、半长被毛，是理想的家庭伴侣猫。',
+        '英国短毛猫': '圆脸圆眼、密集短毛，最古老的猫品种之一。温和安静、独立忠诚，适合上班族。',
+        '缅因猫': '北美最古老的自然品种，体型巨大却性格友善，被誉为"温柔的巨人"，聪明到可以学会散步。',
+        '暹罗猫': '独特的重点色被毛配深蓝杏仁眼，活泼话多、极度忠诚，有"猫中之狗"的美称。',
+        '波斯猫': '扁平脸、华丽长毛、温文尔雅，最古老的猫品种之一，贵族气质的代表。',
+        '斯芬克斯猫': '基因突变产生的无毛品种，活泼亲人、体温偏高，皮肤触感如麂皮般独特。',
+        '美国短毛猫': '体格健壮、温和独立，最经典的银虎斑花纹，适应力极强的家猫代表。',
+        '孟加拉豹猫': '华丽的豹纹斑点被毛，精力充沛、喜欢玩水攀爬，家中的小猎豹。',
+        '苏格兰折耳猫': '独特的向前折叠耳朵，温顺粘人，各种可爱坐姿让人心都化了。',
+        '阿比西尼亚猫': '独特的刺鼠色被毛，优雅灵动、极其活泼好奇，被誉为"猫中边牧"。',
+        '俄罗斯蓝猫': '浓密银蓝短毛配翠绿眼睛，安静害羞、忠诚专一，猫中贵族。',
+        '挪威森林猫': '厚实双层防水被毛、强壮体格，传说中维京人的伴航猫，能抵御严寒。'
+    };
+
+    function renderHotBreeds(breeds) {
+        var list = document.getElementById('hotBreedList');
+        var html = '';
+        breeds.forEach(function(b, i) {
+            var img = b.imageUrl ? b.imageUrl : getBreedImg(b.name, breedImageMap);
+            html += '<a href="breed-detail.html?id=' + b.id + '" class="breed-item" style="text-decoration:none;animation:cardIn .5s ease both;animation-delay:' + (i * 80) + 'ms;">';
+            html += '<img src="' + img + '" onerror="this.src=\'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/solid/cat.svg\'" alt="' + b.name + '">';
+            html += '<h5>' + b.name + '</h5>';
+            html += '<p>' + (b.englishName || '') + '</p>';
+            html += '</a>';
+        });
+        list.innerHTML = html;
+    }
+
+    async function loadHotBreeds() {
+        try {
+            var resp = await fetch('/api/breeds');
+            if (!resp.ok) throw new Error('API error');
+            var allBreeds = await resp.json();
+            var hotBreeds = allBreeds.filter(function(b) { return b.isHot; });
+            if (hotBreeds.length === 0) hotBreeds = allBreeds;
+            renderHotBreeds(hotBreeds.slice(0, 6));
+        } catch (e) {
+            var fallback = [
+                { id: 1, name: '布偶猫', en: 'Ragdoll' },
+                { id: 2, name: '英国短毛猫', en: 'British Shorthair' },
+                { id: 4, name: '暹罗猫', en: 'Siamese' },
+                { id: 3, name: '缅因猫', en: 'Maine Coon' },
+                { id: 5, name: '波斯猫', en: 'Persian' },
+                { id: 7, name: '美国短毛猫', en: 'American Shorthair' }
+            ];
+            renderHotBreeds(fallback);
+        }
+    }
+
+    // ===== 品种百科轮播图 =====
+    var carouselData = [];
+    var carouselIndex = 0;
+    var carouselTimer = null;
+
+    function renderCarousel() {
+        var track = document.getElementById('carouselTrack');
+        var dots = document.getElementById('carouselDots');
+
+        var html = '';
+        carouselData.forEach(function(item, i) {
+            html += '<div class="carousel-slide' + (i === 0 ? ' active' : '') + '" data-index="' + i + '">';
+            html += '<img src="' + item.img + '" onerror="this.src=\'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/solid/cat.svg\'" alt="' + item.title + '">';
+            html += '<div class="carousel-overlay">';
+            html += '<span>品种百科</span>';
+            html += '<h2>' + item.title + '</h2>';
+            html += '<p>' + item.desc + '</p>';
+            html += '<a href="breed-detail.html?id=' + item.id + '" class="carousel-link">查看详情 <i class="fa-solid fa-arrow-right"></i></a>';
+            html += '</div>';
+            html += '</div>';
+        });
+        track.innerHTML = html;
+
+        var dotsHtml = '';
+        carouselData.forEach(function(_, i) {
+            dotsHtml += '<span class="carousel-dot' + (i === 0 ? ' active' : '') + '" data-index="' + i + '"></span>';
+        });
+        dots.innerHTML = dotsHtml;
+
+        // 绑定圆点点击
+        document.querySelectorAll('.carousel-dot').forEach(function(dot) {
+            dot.addEventListener('click', function() {
+                goToSlide(parseInt(this.getAttribute('data-index')));
+            });
+        });
+    }
+
+    function goToSlide(idx) {
+        carouselIndex = (idx + carouselData.length) % carouselData.length;
+        document.querySelectorAll('.carousel-slide').forEach(function(slide, i) {
+            slide.classList.toggle('active', i === carouselIndex);
+        });
+        document.querySelectorAll('.carousel-dot').forEach(function(dot, i) {
+            dot.classList.toggle('active', i === carouselIndex);
+        });
+    }
+
+    function nextSlide() { goToSlide(carouselIndex + 1); }
+    function prevSlide() { goToSlide(carouselIndex - 1); }
+
+    function startAutoPlay() {
+        stopAutoPlay();
+        carouselTimer = setInterval(nextSlide, 4000);
+    }
+
+    function stopAutoPlay() {
+        if (carouselTimer) clearInterval(carouselTimer);
+    }
+
+    async function loadCarousel() {
+        try {
+            var resp = await fetch('/api/breeds');
+            if (!resp.ok) throw new Error('API error');
+            var breeds = await resp.json();
+
+            carouselData = breeds.map(function(b) {
+                var info = breedCarouselImages[b.name] || { img: '', title: b.name, desc: b.description ? b.description.substring(0, 30) + '...' : '' };
+                return {
+                    id: b.id,
+                    img: info.img || (b.imageUrl ? b.imageUrl : 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/solid/cat.svg'),
+                    title: info.title,
+                    desc: info.desc
+                };
+            });
+        } catch (e) {
+            // 静态兜底
+            var fallback = [
+                { id: 1, name: '布偶猫' }, { id: 2, name: '英国短毛猫' }, { id: 3, name: '缅因猫' },
+                { id: 4, name: '暹罗猫' }, { id: 5, name: '波斯猫' }, { id: 6, name: '斯芬克斯猫' }
+            ];
+            carouselData = fallback.map(function(b) {
+                var info = breedCarouselImages[b.name];
+                return { id: b.id, img: info.img, title: info.title, desc: info.desc };
+            });
+        }
+
+        if (carouselData.length > 0) {
+            renderCarousel();
+            startAutoPlay();
+
+            document.getElementById('carouselPrev').addEventListener('click', function() { prevSlide(); startAutoPlay(); });
+            document.getElementById('carouselNext').addEventListener('click', function() { nextSlide(); startAutoPlay(); });
+
+            var carousel = document.getElementById('featuredCarousel');
+            carousel.addEventListener('mouseenter', stopAutoPlay);
+            carousel.addEventListener('mouseleave', startAutoPlay);
+        }
+    }
+
+    // 启动
+    loadHotBreeds();
+    loadCarousel();
+
+    // ===== 知识科普 & 养护指南 =====
+    var knowledgeData = [
+        {
+            id: 'sleep',
+            icon: 'fa-moon',
+            title: '猫咪的睡眠秘密',
+            summary: '为什么每天睡16小时以上？',
+            content: [
+                { h: '猫咪为什么睡这么多？', p: '猫咪是天生的猎食者，虽然已被驯化，但保留了野生猫科动物的作息习惯。在野外，狩猎消耗大量能量，所以猫科动物需要通过长时间睡眠来积蓄体力。家猫虽然没有狩猎压力，但这一本能保留了下来。' },
+                { h: '睡眠时长', p: '成年猫每天睡眠时间约 12-16 小时，幼猫和老猫可达 18-20 小时。但其中约四分之三是浅睡眠（打盹），真正深度睡眠只有 4-5 小时。' },
+                { h: '浅睡眠与深睡眠', p: '猫咪的睡眠呈周期性循环：浅睡 → 深睡 → 快速动眼期（REM）。在浅睡阶段，猫咪耳朵会保持警觉，随时可以醒来。这也是为什么猫咪看起来在睡觉，但一有动静就能立刻弹起来。' },
+                { h: '睡眠姿势的含义', p: '蜷缩成团：保持体温、感到安全；侧躺伸展：深度放松、信任环境；趴着睡：浅睡眠状态、随时准备行动；翻肚皮睡：极度信任、完全放松。' },
+                { h: '如何改善猫咪睡眠？', p: '1. 提供安静、温暖的睡眠空间；2. 准备多个睡窝供猫咪选择；3. 白天增加互动游戏时间，消耗精力；4. 保持规律的喂食时间；5. 避免频繁打扰睡眠中的猫咪。' }
+            ]
+        },
+        {
+            id: 'newbie',
+            icon: 'fa-paw',
+            title: '新手养猫攻略',
+            summary: '避免踩坑指南',
+            content: [
+                { h: '养猫前的准备', p: '1. 封窗：猫咪好奇心强，未封窗极易坠楼；2. 准备必需品：猫砂盆、猫粮、水碗、猫抓板、航空箱；3. 清理有毒植物：百合、绿萝、芦荟等对猫有毒；4. 收好小物件：橡皮筋、线头、塑料袋等容易被误食。' },
+                { h: '选择猫粮', p: '幼猫（1-12月）选择幼猫粮，蛋白质含量需 30% 以上；成年猫（1-7岁）选择成猫粮，注意营养均衡；老年猫（7岁以上）选择老年猫粮，低脂易消化。避免喂食人类食物，特别是洋葱、巧克力、葡萄等有毒食物。' },
+                { h: '猫砂盆管理', p: '猫砂盆数量建议 = 猫的数量 + 1。每天铲屎 1-2 次，每 2-3 周彻底更换猫砂并清洗砂盆。砂盆放在安静、通风的位置，远离食盆和水碗。' },
+                { h: '健康检查', p: '新猫到家后一周内做全面体检，包括：传染病筛查、寄生虫检查、血常规。按时接种疫苗（猫三联），定期体内外驱虫。建议每年做一次全面体检。' },
+                { h: '常见误区', p: '1. 不要给猫喝牛奶（多数猫乳糖不耐受）；2. 不要频繁洗澡（猫咪自我清洁能力强，2-3个月洗一次即可）；3. 不要用手逗猫（会养成咬人习惯，用逗猫棒代替）；4. 不要惩罚猫咪（猫咪无法关联惩罚与行为，应正向引导）。' }
+            ]
+        },
+        {
+            id: 'neuter',
+            icon: 'fa scissors',
+            title: '猫咪绝育指南',
+            summary: '科学养护建议',
+            content: [
+                { h: '为什么要绝育？', p: '1. 减少流浪猫数量：每年有大量流浪猫因未绝育繁殖而出生；2. 预防疾病：母猫绝育可降低子宫蓄脓、乳腺肿瘤风险；公猫绝育可减少睾丸疾病、前列腺问题；3. 改善行为：减少发情期的嚎叫、喷尿标记、攻击性行为；4. 延长寿命：统计显示绝育猫平均寿命更长。' },
+                { h: '绝育时机', p: '一般建议在 6-8 月龄进行绝育手术。母猫最好在第一次发情前绝育，可最大限度降低乳腺肿瘤风险。公猫在性成熟前绝育效果更好。具体时间请咨询兽医。' },
+                { h: '术前准备', p: '1. 禁食 8-12 小时，禁水 4 小时（防止麻醉呕吐）；2. 提前洗澡（术后一段时间不能洗澡）；3. 准备恢复空间：安静、温暖的房间；4. 准备伊丽莎白圈（防舔伤口）；5. 确认疫苗接种已完成。' },
+                { h: '术后护理', p: '1. 术后 6-8 小时内禁食禁水，之后少量喂水；2. 保持伤口干燥清洁，每天检查伤口；3. 戴伊丽莎白圈 7-10 天直到拆线/伤口愈合；4. 限制剧烈运动 2 周；5. 观察排尿排便是否正常；6. 如有异常（持续不进食、伤口红肿渗液）及时就医。' },
+                { h: '绝育后的变化', p: '新陈代谢会降低约 20%，需适当减少喂食量（约减少 10-15%），更换绝育猫粮或低脂猫粮。增加互动游戏时间，防止肥胖。性格通常会变得更温顺、更亲人。' }
+            ]
+        },
+        {
+            id: 'health',
+            icon: 'fa-shield-heart',
+            title: '疾病预防',
+            summary: '健康知识大全',
+            content: [
+                { h: '核心疫苗', p: '猫三联疫苗（预防猫瘟、猫杯状病毒、猫疱疹病毒）：幼猫 8 周龄首次接种，间隔 3-4 周接种第二针，16 周龄接种第三针，之后每年加强一针。狂犬疫苗：12 周龄以上接种，之后每年一针。' },
+                { h: '驱虫计划', p: '体内驱虫：每 3 个月一次，常用药物有拜耳猫用驱虫药、海乐妙等。体外驱虫：每月一次，常用药物有大宠爱、福来恩等。经常外出或吃生肉的猫需要更频繁驱虫。' },
+                { h: '常见疾病信号', p: '1. 食欲下降/拒食：可能口腔问题、肠胃疾病；2. 饮水量突然增加：可能肾脏问题、糖尿病；3. 频繁呕吐：可能毛球、肠胃炎、异物；4. 精神萎靡：可能发烧、感染；5. 呼吸异常：可能呼吸道感染、哮喘；6. 排尿困难/血尿：可能泌尿系统问题（公猫尤其注意）。出现以上症状请及时就医。' },
+                { h: '口腔护理', p: '猫咪也会得牙结石、牙龈炎。建议：1. 从小培养刷牙习惯，使用猫咪专用牙刷和牙膏；2. 提供洁牙零食或洁牙玩具；3. 每年体检时检查口腔；4. 严重牙结石需在麻醉下洗牙。' },
+                { h: '日常健康管理', p: '1. 每天观察猫咪精神状态、食欲、排泄情况；2. 每周检查耳朵（是否有黑泥、异味）、眼睛（是否分泌物过多）；3. 定期梳毛，检查皮肤是否有异常；4. 保持环境清洁，定期消毒猫用品；5. 建立健康档案，记录体重、疫苗、驱虫时间。' }
+            ]
+        }
+    ];
+
+    var careData = [
+        {
+            id: 'feeding',
+            icon: 'fa-bowl-food',
+            title: '科学喂食指南',
+            content: [
+                { h: '喂食原则', p: '定时定量是科学喂食的核心。成年猫建议每天喂食 2-3 次，幼猫每天 3-4 次。每天总热量约 200-300 大卡（根据体重调整）。避免自由采食（全天放粮），容易导致肥胖。' },
+                { h: '干粮 vs 湿粮', p: '干粮：方便储存、有助清洁牙齿、性价比高；缺点是水分不足。湿粮：水分含量高（约 70%）、适口性好、有助泌尿健康；缺点是价格较高、开封后不易保存。建议干湿搭配，比例 7:3 或 6:4。' },
+                { h: '换粮方法', p: '换粮需要 7-10 天过渡期，避免肠胃不适。第 1-2 天：新粮 25% + 旧粮 75%；第 3-4 天：各 50%；第 5-6 天：新粮 75% + 旧粮 25%；第 7 天起：全部新粮。如果出现腹泻，放慢换粮速度。' },
+                { h: '饮水量', p: '猫咪每天需水量约 40-60ml/kg。猫咪天生不爱喝水（源于沙漠祖先），建议：1. 多放几个水碗（远离食盆和猫砂盆）；2. 使用流动饮水机；3. 在湿粮中加水；4. 每天更换新鲜水。充足饮水可预防泌尿系统疾病。' }
+            ]
+        },
+        {
+            id: 'grooming',
+            icon: 'fa-brush',
+            title: '毛发护理',
+            content: [
+                { h: '梳毛频率', p: '短毛猫：每周 1-2 次，用橡胶手套或短毛梳；长毛猫：每天一次，用排梳和针梳，防止打结；无毛猫：每周用湿布擦拭，定期洗澡去除皮肤油脂。换毛季（春秋）增加梳毛频率。' },
+                { h: '洗澡指南', p: '猫咪不需要频繁洗澡，一般 2-3 个月一次即可。室内猫甚至可以半年洗一次。洗澡时注意：1. 水温 38-39 度；2. 使用猫专用沐浴露（不可用人的洗发水）；3. 避免水进耳朵和眼睛；4. 彻底吹干，防止感冒和皮肤病。' },
+                { h: '指甲修剪', p: '每 2-3 周修剪一次指甲。只剪透明的尖端部分，避免剪到粉色的血线（quick）。如果猫咪不配合，可以一次只剪几只，分多次完成。准备止血粉以防万一。同时提供猫抓板，满足磨爪需求。' },
+                { h: '耳朵清洁', p: '每 1-2 周检查一次耳朵。健康的耳朵应该是淡粉色、无异味。如有少量污垢，用猫用洗耳液滴入耳朵，轻揉耳根，让猫咪甩出污垢后用棉球擦拭。如有大量黑泥、异味或频繁抓耳，可能感染耳螨，需就医。' }
+            ]
+        },
+        {
+            id: 'environment',
+            icon: 'fa-house',
+            title: '环境布置',
+            content: [
+                { h: '活动空间', p: '猫咪需要垂直空间。建议：1. 准备猫爬架（至少 1.5 米高）；2. 利用墙面安装猫跳板；3. 留出窗台供猫咪观景。垂直空间能让猫咪感到安全，减少压力。' },
+                { h: '猫砂盆摆放', p: '砂盆数量 = 猫的数量 + 1。放在安静、通风、易到达的位置，远离食盆和水碗。如果家中有多层，每层都应放一个砂盆。避免放在洗衣机等会突然发出噪音的电器旁。' },
+                { h: '丰容玩具', p: '丰容（Enrichment）是提升猫咪生活质量的重要手段：1. 提供多种玩具（逗猫棒、球、隧道等），轮换使用保持新鲜感；2. 使用漏食球或藏食玩具，模拟狩猎；3. 每天至少 15 分钟互动游戏；4. 提供可以观察窗外的位置（"猫咪电视"）。' },
+                { h: '安全注意事项', p: '1. 必须封窗（网眼不超过 5cm）；2. 收好电线（猫咪爱咬线）；3. 关好洗衣机/烘干机门；4. 藏好药品和化学品；5. 注意蜡烛、香薰（精油对猫有毒）；6. 确保垃圾桶有盖。' }
+            ]
+        },
+        {
+            id: 'behavior',
+            icon: 'fa-heart',
+            title: '行为理解',
+            content: [
+                { h: '尾巴语言', p: '竖直高举：开心、自信、友好；轻轻摇摆：友好、感兴趣；剧烈摇摆：烦躁、生气（不同于狗）；夹在腿间：恐惧、害怕；蓬松炸毛：受到惊吓、防御状态；缓慢摆动：思考、专注。' },
+                { h: '叫声含义', p: '短促"喵"：打招呼；长声"喵"：要求（要吃的、要开门）；低沉嚎叫：警告、不满；呼噜声：满足、放松（但也可能是在自我安抚疼痛）；嘶嘶声：恐惧、威胁；连续急促叫声：发情或焦虑。' },
+                { h: '常见行为问题', p: '乱尿：可能猫砂盆不干净、位置不好、泌尿疾病或压力导致；咬人：多因幼时用手逗猫养成，需用玩具代替手；抓家具：需要提供猫抓板并引导；夜间叫闹：白天增加运动量，睡前喂食；吃异物（异食癖）：可能缺乏营养或压力大，需就医检查。' },
+                { h: '猫咪压力信号', p: '猫咪善于隐藏压力，需细心观察：1. 过度舔毛（出现秃斑）；2. 躲藏不出来；3. 食欲下降；4. 异常攻击性；5. 过度叫叫；6. 乱尿乱便。压力来源可能是：环境变化、新宠物、噪音、主人不在等。找到压力源并消除是关键。' }
+            ]
+        }
+    ];
+
+    var overlay = document.getElementById('modalOverlay');
+    var box = document.getElementById('modalBox');
+    var titleEl = document.getElementById('modalTitle');
+    var bodyEl = document.getElementById('modalBody');
+    var backBtn = document.getElementById('modalBack');
+    var breadcrumb = document.getElementById('modalBreadcrumb');
+    var breadcrumbText = document.getElementById('breadcrumbText');
+
+    // 导航状态
+    var modalState = 'closed'; // closed / list / detail
+    var currentType = '';      // knowledge / care
+    var currentArticleId = '';
+
+    function getCategoryInfo(type) {
+        if (type === 'knowledge') return { title: '知识科普', icon: 'fa-graduation-cap', data: knowledgeData };
+        return { title: '养护指南', icon: 'fa-shield-cat', data: careData };
+    }
+
+    // 渲染列表视图
+    function renderList(type) {
+        var info = getCategoryInfo(type);
+
+        titleEl.innerHTML = '<i class="fa-solid ' + info.icon + '"></i> ' + info.title;
+        backBtn.style.display = 'none';
+        breadcrumb.style.display = 'none';
+
+        var html = '<div class="modal-article-list">';
+        info.data.forEach(function(item) {
+            html += '<div class="modal-article-item" onclick="openArticle(\'' + item.id + '\')">';
+            html += '<div class="modal-article-icon"><i class="fa-solid ' + item.icon + '"></i></div>';
+            html += '<div class="modal-article-text">';
+            html += '<h4>' + item.title + '</h4>';
+            html += '<p>' + (item.summary || '点击查看详细内容') + '</p>';
+            html += '</div>';
+            html += '<i class="fa-solid fa-chevron-right modal-article-arrow"></i>';
+            html += '</div>';
+        });
+        html += '</div>';
+
+        bodyEl.innerHTML = html;
+        modalState = 'list';
+    }
+
+    // 渲染详情视图
+    function renderDetail(type, articleId) {
+        var info = getCategoryInfo(type);
+        var article = null;
+        for (var i = 0; i < info.data.length; i++) {
+            if (info.data[i].id === articleId) {
+                article = info.data[i];
+                break;
+            }
+        }
+        if (!article) return;
+
+        titleEl.innerHTML = '<i class="fa-solid ' + article.icon + '"></i> ' + article.title;
+        backBtn.style.display = 'flex';
+        breadcrumb.style.display = 'block';
+        breadcrumbText.innerHTML = '<i class="fa-solid ' + info.icon + '"></i> ' + info.title + ' <i class="fa-solid fa-angle-right" style="margin:0 6px;opacity:.5;"></i> ' + article.title;
+
+        var html = '<div class="article-detail">';
+        if (article.summary) {
+            html += '<div class="article-summary">' + article.summary + '</div>';
+        }
+        article.content.forEach(function(section) {
+            html += '<div class="article-section">';
+            html += '<h4><i class="fa-solid fa-angle-right"></i> ' + section.h + '</h4>';
+            html += '<p>' + section.p + '</p>';
+            html += '</div>';
+        });
+
+        // 底部导航：上一篇 / 下一篇
+        var idx = info.data.findIndex(function(d) { return d.id === articleId; });
+        html += '<div class="article-nav">';
+        if (idx > 0) {
+            var prev = info.data[idx - 1];
+            html += '<div class="article-nav-btn prev" onclick="openArticle(\'' + prev.id + '\')">';
+            html += '<i class="fa-solid fa-angle-left"></i>';
+            html += '<div><small>上一篇</small><span>' + prev.title + '</span></div>';
+            html += '</div>';
+        } else {
+            html += '<div></div>';
+        }
+        if (idx < info.data.length - 1) {
+            var next = info.data[idx + 1];
+            html += '<div class="article-nav-btn next" onclick="openArticle(\'' + next.id + '\')">';
+            html += '<div><small>下一篇</small><span>' + next.title + '</span></div>';
+            html += '<i class="fa-solid fa-angle-right"></i>';
+            html += '</div>';
+        } else {
+            html += '<div></div>';
+        }
+        html += '</div>';
+
+        html += '</div>';
+
+        bodyEl.innerHTML = html;
+        modalState = 'detail';
+        currentArticleId = articleId;
+        box.scrollTop = 0;
+    }
+
+    // 打开弹窗 —— 入口卡片调用
+    function openModal(type) {
+        currentType = type;
+        renderList(type);
+        overlay.classList.add('show');
+        box.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // 打开文章 —— 列表项或知识科普卡片调用
+    window.openArticle = function(articleId) {
+        // 如果弹窗未打开（从知识科普区域的卡片直接点击），先打开弹窗
+        if (modalState === 'closed') {
+            // 判断文章属于哪个分类
+            var type = 'knowledge';
+            var found = knowledgeData.some(function(d) { return d.id === articleId; });
+            if (!found) {
+                type = 'care';
+            }
+            currentType = type;
+            overlay.classList.add('show');
+            box.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        renderDetail(currentType, articleId);
+    };
+
+    // 返回列表
+    window.modalGoBack = function() {
+        if (modalState === 'detail') {
+            renderList(currentType);
+        }
+    };
+
+    window.openModal = openModal;
+
+    window.closeModal = function() {
+        overlay.classList.remove('show');
+        box.classList.remove('show');
+        document.body.style.overflow = '';
+        modalState = 'closed';
+        currentType = '';
+        currentArticleId = '';
+    };
+
+    // ESC 关闭弹窗
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+    });
+})();
+</script>
+
+</body>
+</html>

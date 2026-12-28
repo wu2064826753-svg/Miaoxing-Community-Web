@@ -1,0 +1,556 @@
+/* CSS Document */
+/* ===================================
+   留言反馈页面样式（配合 style.css 使用）
+=================================== */
+
+/* ==========================
+   Banner
+========================== */
+.feedback-banner {
+    padding: 60px 0 40px;
+}
+
+.feedback-banner .banner-box {
+    position: relative;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(14, 22, 40, 0.95), rgba(5, 11, 24, 0.95));
+    border: 1px solid rgba(255, 212, 120, 0.25);
+    text-align: center;
+    overflow: hidden;
+}
+
+.feedback-banner .banner-box::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -120px;
+    top: -120px;
+    background: radial-gradient(rgba(255, 212, 120, 0.12), transparent);
+}
+
+.feedback-banner .banner-box::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    left: -100px;
+    bottom: -120px;
+    background: radial-gradient(rgba(255, 212, 120, 0.08), transparent);
+}
+
+.feedback-banner .banner-icon {
+    font-size: 42px;
+    color: #ffd57a;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(255, 213, 125, 0.4);
+}
+
+.feedback-banner .banner-box h1 {
+    font-size: 56px;
+    color: #ffe2a4;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.feedback-banner .banner-box p {
+    max-width: 700px;
+    color: #d0c1a0;
+    font-size: 18px;
+}
+
+/* ==========================
+   主区域布局
+========================== */
+.feedback-main {
+    padding-bottom: 60px;
+}
+
+.feedback-main .row {
+    align-items: flex-start;
+}
+
+/* ==========================
+   留言提交表单卡片
+========================== */
+.feedback-form-card {
+    background: #09101d;
+    border: 1px solid rgba(255, 212, 120, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    position: sticky;
+    top: 120px;
+    animation: borderGlow 5s infinite;
+}
+
+.feedback-form-card .card-title {
+    color: #ffd58d;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.feedback-form-card .card-title i {
+    color: #d7a34f;
+}
+
+.feedback-form-card .card-desc {
+    color: #b6a78b;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* 表单分组 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #e6d4ad;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group label .req {
+    color: #ff8a5c;
+    margin-left: 2px;
+}
+
+/* 输入框 */
+.feedback-input {
+    width: 100%;
+    height: 48px;
+    background: #09111f;
+    border: 1px solid rgba(255, 212, 120, 0.25);
+    border-radius: 12px;
+    padding: 0 18px;
+    color: #fff;
+    font-size: 15px;
+    font-family: "Microsoft YaHei", sans-serif;
+    transition: 0.3s;
+}
+
+.feedback-input::placeholder {
+    color: #6b7d96;
+}
+
+.feedback-input:focus {
+    outline: none;
+    border-color: #d7a34f;
+    box-shadow: 0 0 0 3px rgba(215, 163, 77, 0.12);
+}
+
+.feedback-input:disabled {
+    background: #121b2d;
+    color: #9aa7bb;
+    cursor: not-allowed;
+}
+
+/* 文本域 */
+.feedback-textarea {
+    width: 100%;
+    min-height: 150px;
+    background: #09111f;
+    border: 1px solid rgba(255, 212, 120, 0.25);
+    border-radius: 12px;
+    padding: 15px 18px;
+    color: #fff;
+    font-size: 15px;
+    font-family: "Microsoft YaHei", sans-serif;
+    resize: vertical;
+    transition: 0.3s;
+    line-height: 1.7;
+}
+
+.feedback-textarea::placeholder {
+    color: #6b7d96;
+}
+
+.feedback-textarea:focus {
+    outline: none;
+    border-color: #d7a34f;
+    box-shadow: 0 0 0 3px rgba(215, 163, 77, 0.12);
+}
+
+/* 校验错误提示 */
+.field-error {
+    color: #ff7a7a;
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+}
+
+.form-group.has-error .feedback-input,
+.form-group.has-error .feedback-textarea {
+    border-color: #e74c3c;
+}
+
+/* 登录提示 */
+.login-tip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    background: rgba(215, 163, 77, 0.08);
+    border: 1px solid rgba(255, 212, 120, 0.18);
+    border-radius: 12px;
+    color: #c7b89a;
+    font-size: 13px;
+}
+
+.login-tip i {
+    color: #ffd57a;
+}
+
+.login-tip a {
+    color: #ffd57a;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255, 213, 125, 0.4);
+}
+
+/* 提交按钮 */
+.feedback-submit {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.feedback-submit .gold-btn {
+    width: 100%;
+    min-width: auto;
+    font-size: 16px;
+}
+
+.feedback-submit .gold-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 0 15px rgba(255, 211, 111, 0.2);
+}
+
+/* ==========================
+   留言列表
+========================== */
+.feedback-list-wrap {
+    min-height: 400px;
+}
+
+.feedback-list-wrap .section-title {
+    margin-bottom: 25px;
+}
+
+.feedback-list-wrap .section-title h2 {
+    color: #f7d18c;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.feedback-list-wrap .section-title .count-tag {
+    background: #121b2d;
+    color: #e6d4ad;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid rgba(255, 212, 120, 0.18);
+}
+
+/* 留言卡片 */
+.feedback-card {
+    background: #09101d;
+    border-radius: 18px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 212, 120, 0.15);
+    border-left: 4px solid #d7a34f;
+    transition: 0.35s;
+    position: relative;
+}
+
+.feedback-card:hover {
+    transform: translateY(-4px);
+    border-left-color: #ffd57a;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 留言头部 */
+.feedback-card .fb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+.feedback-card .fb-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.feedback-card .fb-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d7a34f, #ffd57a);
+    color: #0a1224;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.feedback-card .fb-meta h5 {
+    color: #ffd58d;
+    margin: 0 0 4px 0;
+    font-size: 16px;
+}
+
+.feedback-card .fb-meta .fb-email {
+    color: #9aa7bb;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.feedback-card .fb-time {
+    color: #b6a78b;
+    font-size: 13px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 状态标签 */
+.status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.status-tag::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-pending {
+    background: rgba(255, 153, 51, 0.15);
+    color: #ff9933;
+    border: 1px solid rgba(255, 153, 51, 0.3);
+}
+
+.status-viewed {
+    background: rgba(76, 175, 80, 0.15);
+    color: #4caf50;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+/* 留言内容 */
+.feedback-card .fb-content {
+    color: #e6d4ad;
+    line-height: 1.8;
+    margin: 0 0 14px 0;
+    word-break: break-word;
+}
+
+/* 管理员回复 */
+.fb-reply {
+    margin-top: 14px;
+    padding: 16px 18px;
+    background: linear-gradient(145deg, rgba(215, 163, 77, 0.08), rgba(255, 212, 120, 0.04));
+    border: 1px solid rgba(255, 212, 120, 0.2);
+    border-left: 3px solid #ffd57a;
+    border-radius: 12px;
+    animation: replyFadeIn 0.5s ease;
+}
+
+.fb-reply .reply-title {
+    color: #ffd57a;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.fb-reply .reply-title i {
+    color: #d7a34f;
+}
+
+.fb-reply .reply-text {
+    color: #d8c8a6;
+    margin: 0;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* ==========================
+   分页 / 加载更多
+========================== */
+.feedback-pagination {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.feedback-pagination .gold-btn {
+    min-width: 200px;
+}
+
+.feedback-pagination .page-info {
+    color: #9aa7bb;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* ==========================
+   空状态
+========================== */
+.feedback-empty {
+    text-align: center;
+    padding: 70px 20px;
+    color: #b6a78b;
+}
+
+.feedback-empty i {
+    font-size: 56px;
+    color: #d7a34f;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.feedback-empty h3 {
+    color: #ffd58d;
+    margin-bottom: 10px;
+}
+
+.feedback-empty p {
+    margin: 0;
+}
+
+/* ==========================
+   入场动画
+========================== */
+.feedback-form-card,
+.feedback-card {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: cardIn 0.6s ease forwards;
+}
+
+.feedback-form-card {
+    animation-delay: 0.1s;
+}
+
+.feedback-card {
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes cardIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes replyFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 黄金流光动画（与 community.css 一致） */
+@keyframes borderGlow {
+    0% { border-color: rgba(255, 212, 120, 0.12); }
+    50% { border-color: rgba(255, 212, 120, 0.45); }
+    100% { border-color: rgba(255, 212, 120, 0.12); }
+}
+
+/* ==========================
+   Toast 提示
+========================== */
+.feedback-toast {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    padding: 12px 20px;
+    color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    opacity: 0;
+    transform: translateX(100px);
+    transition: 0.3s;
+    max-width: 320px;
+}
+
+/* ==========================
+   响应式
+========================== */
+@media (max-width: 992px) {
+    .feedback-form-card {
+        position: static;
+        margin-bottom: 30px;
+    }
+
+    .feedback-banner .banner-box h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 768px) {
+    .feedback-banner .banner-box {
+        padding: 35px 20px;
+    }
+
+    .feedback-banner .banner-box h1 {
+        font-size: 34px;
+    }
+
+    .feedback-form-card {
+        padding: 22px;
+    }
+
+    .feedback-card {
+        padding: 18px;
+    }
+
+    .feedback-card .fb-head {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .feedback-card .fb-time {
+        font-size: 12px;
+    }
+}
